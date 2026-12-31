@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import SEO from './SEO';
+import ProjectNav from './ProjectNav';
 import '../pages/EWasteCaseStudyPage.css';
 
 export default function PublicationCaseStudyLayout({ data }) {
@@ -49,7 +50,7 @@ export default function PublicationCaseStudyLayout({ data }) {
       <SEO 
         title={seoTitle || `${title} — Publication Case Study | Butterfly Effect Concepts`}
         description={seoDescription || `${title} — ${subtitle}`}
-        image={coverImage}
+        image={`/optimized/covers/${path.split('/').pop()}.webp`}
         path={path}
         type="article"
         keywords={keywords}
@@ -386,6 +387,7 @@ export default function PublicationCaseStudyLayout({ data }) {
           </Link>
         </section>
       </div>
+      <ProjectNav />
     </div>
   );
 }

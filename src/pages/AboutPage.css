@@ -295,7 +295,7 @@
 }
 
 /* ==========================================================================
-   FEATURE BREAK SECTION — 'imagggeeeea.jpg'
+   FEATURE BREAK SECTION — studio showreel
    ========================================================================== */
 
 .about-feature-break-section {
@@ -317,17 +317,10 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
-.about-feature-break-image {
+.about-reel {
   width: 100%;
-  height: clamp(320px, 48vw, 560px);
-  object-fit: cover;
-  object-position: center center;
+  aspect-ratio: 16 / 9;
   display: block;
-  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.about-feature-break-wrapper:hover .about-feature-break-image {
-  transform: scale(1.02);
 }
 
 /* ==========================================================================
@@ -601,129 +594,6 @@
   line-height: 1.6;
   color: var(--text-secondary);
   margin: 0;
-}
-
-/* ==========================================================================
-   5. FLYERS & MOTION SHOWCASE SECTION (2-ROW MARQUEE)
-   Matches the attached reference image with dual-row infinite slide
-   ========================================================================== */
-
-.about-flyers-section {
-  padding: 120px 0 110px;
-  background: #0A0A0A;
-  color: #FFFFFF;
-  position: relative;
-  overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Marquee Container with edge mask */
-.about-marquee-container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  position: relative;
-  overflow: hidden;
-  /* Left and right elegant edge gradients like reference image */
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 7%,
-    black 93%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 7%,
-    black 93%,
-    transparent 100%
-  );
-}
-
-.about-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-
-/* Two identical groups per track; trailing padding keeps the inter-group gap
-   identical to the in-group gap, so -50% lands exactly on the loop point. */
-.about-marquee-group {
-  display: flex;
-  gap: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-/* Row 1 slides left */
-.about-marquee-row-1 {
-  animation: marqueeScrollLeft 38s linear infinite;
-}
-
-/* Row 2 slides right or offset */
-.about-marquee-row-2 {
-  animation: marqueeScrollRight 42s linear infinite;
-}
-
-.about-marquee-container:hover .about-marquee-track {
-  animation-play-state: paused;
-}
-
-/* Reduced motion: stop the marquee loops entirely (autoplay videos are
-   also disabled in the component when this preference is set) */
-@media (prefers-reduced-motion: reduce) {
-  .about-marquee-row-1,
-  .about-marquee-row-2 {
-    animation: none;
-  }
-}
-
-@keyframes marqueeScrollLeft {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes marqueeScrollRight {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-/* Individual Slide Card */
-.about-flyer-card {
-  width: clamp(210px, 20vw, 260px);
-  height: clamp(290px, 28vw, 360px);
-  border-radius: 16px;
-  overflow: hidden;
-  position: relative;
-  flex-shrink: 0;
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
-}
-
-.about-flyer-card:hover {
-  transform: translateY(-6px) scale(1.02);
-  border-color: rgba(244, 63, 94, 0.5);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-  z-index: 5;
-}
-
-.about-flyer-media {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 /* ==========================================================================

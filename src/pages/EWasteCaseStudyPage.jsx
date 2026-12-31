@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
 import SEO from '../components/SEO';
+import ProjectNav from '../components/ProjectNav';
 import useInView from '../hooks/useInView';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import './EWasteCaseStudyPage.css';
@@ -274,7 +275,7 @@ export default function EWasteCaseStudyPage() {
       <SEO 
         title={`${projectTitle} — Institutional Publication Case Study | Butterfly Effect Concepts`}
         description="A Decade of Pioneering E-Waste Management in Ghana (2009–2019) — Editorial design and long-form institutional publication system created by Butterfly Effect Concepts in Accra, Ghana."
-        image={coverImage}
+        image="/optimized/covers/e-waste-management-report.webp"
         path="/work/e-waste-management-report"
         type="article"
         keywords="E-Waste Ghana report, editorial design Accra, publication design Ghana, Green Advocacy Ghana, institutional publication, book design, Butterfly Effect Concepts"
@@ -603,6 +604,7 @@ export default function EWasteCaseStudyPage() {
           </Link>
         </section>
       </div>
+      <ProjectNav />
     </div>
   );
 }

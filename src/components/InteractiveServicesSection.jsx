@@ -170,7 +170,7 @@ export default function InteractiveServicesSection() {
             })}
           </div>
 
-          {/* Right Column: Sticky Media Showcase Preview */}
+          {/* Right Column: preview card, as tall as the list */}
           <div className="services-preview-panel">
             <div 
               className="services-preview-card"
@@ -183,6 +183,7 @@ export default function InteractiveServicesSection() {
                   <div 
                     key={service.id} 
                     className={`preview-media-layer ${isActive ? 'active' : ''}`}
+                    style={{ '--fill': `url("${service.poster || service.src}")` }}
                     aria-hidden={!isActive}
                   >
                     {service.type === 'video' ? (
@@ -208,25 +209,22 @@ export default function InteractiveServicesSection() {
                 );
               })}
 
-              {/* Preview Floating Details Overlay */}
-              <div className="preview-overlay-content">
-                <div className="preview-info-badge">
-                  <span className="badge-category">{activeService.categoryLabel}</span>
-                  <p className="badge-project-name">{activeService.projectName}</p>
-                </div>
-                <Link 
-                  to={activeService.filterLink} 
-                  className="preview-action-btn"
-                  aria-label={`Explore work for ${activeService.title}`}
-                >
-                  <ArrowUpRight size={22} />
-                </Link>
-              </div>
             </div>
 
             {/* Active Description Box under Preview */}
             <div className="preview-desc-footer">
-              <p>{activeService.description}</p>
+              <div>
+                <span className="badge-category">{activeService.categoryLabel}</span>
+                <p className="badge-project-name">{activeService.projectName}</p>
+                <p>{activeService.description}</p>
+              </div>
+              <Link 
+                to={activeService.filterLink} 
+                className="preview-action-btn"
+                aria-label={`Explore work for ${activeService.title}`}
+              >
+                <ArrowUpRight size={22} />
+              </Link>
             </div>
           </div>
         </div>
@@ -267,7 +265,7 @@ export default function InteractiveServicesSection() {
                     <p className="mobile-service-desc">{service.description}</p>
                     
                     {/* Media Preview inside Accordion */}
-                    <div className="mobile-media-preview">
+                    <div className="mobile-media-preview" style={{ '--fill': `url("${service.poster || service.src}")` }}>
                       {service.type === 'video' ? (
                         <video
                           ref={el => (mobileVideoRefs.current[index] = el)}
@@ -287,10 +285,8 @@ export default function InteractiveServicesSection() {
                           className="mobile-preview-img"
                         />
                       )}
-                      <div className="mobile-preview-meta">
-                        <span className="mobile-meta-project">{service.projectName}</span>
-                      </div>
                     </div>
+                    <p className="mobile-meta-project">{service.projectName}</p>
 
                     <Link 
                       to={service.filterLink} 

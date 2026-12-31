@@ -1,0 +1,82 @@
+/* Two-row flyer and motion strip, shared by the Home and About pages. */
+.fm-section {
+  position: relative;
+  padding: clamp(56px, 8vw, 110px) 0;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+
+.fm-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+}
+
+.fm-track {
+  display: flex;
+  width: max-content;
+  animation: fm-scroll 60s linear infinite;
+}
+
+.fm-track:nth-child(2) {
+  animation-duration: 66s;
+  animation-direction: reverse;
+}
+
+/* Trailing padding equals the gap, so -50% lands exactly on the loop point. */
+.fm-group {
+  display: flex;
+  gap: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.fm-card {
+  flex: none;
+  height: clamp(240px, 26vw, 360px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #141414;
+}
+
+.fm-card img,
+.fm-card video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fm-rows:hover .fm-track,
+.is-paused .fm-track {
+  animation-play-state: paused;
+}
+
+.fm-toggle {
+  position: absolute;
+  left: clamp(16px, 4vw, 48px);
+  bottom: clamp(8px, 2vw, 32px);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: #141414;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes fm-scroll {
+  to { transform: translateX(-50%); }
+}
+
+/* Reduced motion: no loop; the rows become a strip you scroll by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .fm-track { animation: none; }
+  .fm-rows { overflow-x: auto; }
+  .fm-group[aria-hidden],
+  .fm-toggle { display: none; }
+}

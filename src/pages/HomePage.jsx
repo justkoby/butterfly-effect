@@ -6,6 +6,7 @@ import WorkSlideshow from '../components/WorkSlideshow';
 import InteractiveServicesSection from '../components/InteractiveServicesSection';
 import PinnedFeaturedProject from '../components/PinnedFeaturedProject';
 import { portfolioProjects } from '../data/portfolioProjects';
+import FlyerMarquee from '../components/FlyerMarquee';
 import SEO from '../components/SEO';
 import './HomePage.css';
 
@@ -204,7 +205,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. CTA */}
+      {/* 6. FLYERS & MOTION STRIP */}
+      <FlyerMarquee />
+
+      {/* 7. CTA */}
       <section style={{ padding: isMobile ? '80px 16px' : '140px 0', background: 'var(--bg-tertiary)', color: 'var(--text-primary)', borderTop: '1px solid var(--border-color)' }}>
         <div className="section-container" style={{ textAlign: 'center', maxWidth: '900px' }}>
           <span style={{ color: '#F43F5E', fontWeight: 700, fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '3px' }}>Get Started</span>

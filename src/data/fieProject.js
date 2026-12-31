@@ -74,9 +74,9 @@ export const FIE_ASSETS = {
   },
   // Event photography
   groupPhoto: {
-    src: `${FIE_DIR}/IMG_9198.jpg`,
-    width: 2240,
-    height: 1493,
+    src: '/optimized/fie/group.webp',
+    width: 2000,
+    height: 1333,
     alt: 'FIE 2023 speakers, dignitaries and organising team posing for a group photograph on the conference stage'
   },
   speakerAtPodium: {
@@ -103,22 +103,17 @@ export const FIE_ASSETS = {
     height: 810,
     alt: 'The FIE 2023 main stage at the Kofi Ohene Konadu Auditorium with branded speaker screens, podium and tiered steps'
   },
-  // Video (MP4) — the venue clips are landscape 1024x576; Scene.mp4 is the
-  // white-background logotype reveal and is kept for the case study only.
-  logoAnimation: {
-    src: `${FIE_DIR}/Scene.mp4`,
-    alt: 'Animated reveal of the FIE 2023 conference logotype'
-  },
+  // Venue clips, landscape 1024x576
   venueFromAudience: {
-    src: `${FIE_DIR}/WhatsApp Video 2026-09-14 at 3.21.59 AM.mp4`,
+    src: '/optimized/fie/venue-1.mp4',
     alt: 'Short clip of the FIE 2023 stage and branded speaker screens filmed from the audience'
   },
   venueWalkthrough: {
-    src: `${FIE_DIR}/WhatsApp Video 2026-09-14 at 3.22.26 AM.mp4`,
+    src: '/optimized/fie/venue-2.mp4',
     alt: 'Slow walkthrough of the FIE 2023 auditorium showing the stage, branded speaker screens and tiered seating'
   },
   screenPan: {
-    src: `${FIE_DIR}/WhatsApp Video 2026-09-14 at 3.22.35 AM.mp4`,
+    src: '/optimized/fie/venue-3.mp4',
     alt: 'Close pan across the FIE 2023 speaker screens on the main stage'
   }
 };
@@ -207,6 +202,15 @@ export const FIE_BENTO_TILES = [
 ];
 
 // --- Case-study page content --------------------------------------------------
+// Motion clips are rendered from the original artwork by /motion-source/render.py
+const still = (asset, caption, span) => ({ ...asset, caption, span });
+const motion = (name, width, height, alt, caption, span) => ({
+  src: `/motion/${name}.webp`, video: `/motion/${name}.mp4`, width, height, alt, caption, span
+});
+const venue = (n, asset, caption, span) => ({
+  src: `/optimized/fie/venue-${n}.webp`, video: asset.src, width: 1024, height: 576, alt: asset.alt, caption, span
+});
+
 export const FIE_CASE_STUDY = {
   seo: {
     title: 'Financial Innovation and Enterprise 2023 Case Study | Butterfly Effect Concepts',
@@ -217,98 +221,74 @@ export const FIE_CASE_STUDY = {
   },
   schema: { datePublished: '2023', publisher: 'University of Professional Studies, Accra (UPSA)' },
   hero: {
-    media: FIE_ASSETS.stagePanorama,
+    media: FIE_ASSETS.groupPhoto,
     title: FIE_PROJECT.title,
     descriptor: FIE_PROJECT.descriptor,
     meta: FIE_PROJECT.meta
   },
   sections: [
     {
+      type: 'gallery',
+      eyebrow: 'The Identity',
+      heading: 'Insight, discovery, impact',
+      intro: 'Faceted gold stars open around the conference name: growth taking shape. This film is a new motion study built from the original logo.',
+      items: [
+        motion('fie-logo', 1280, 720, 'FIE logo animation: gold and blue panels sweep across, two gold star clusters spin open and the conference name rises between them', 'Logo film', 'full'),
+        still(FIE_ASSETS.lockupOnWhite, 'Conference lockup on white', 'half'),
+        still(FIE_ASSETS.logotypeBlue, 'FIE 2023 short logotype', 'half')
+      ]
+    },
+    {
       type: 'overview',
-      eyebrow: 'Project Overview',
+      eyebrow: 'The Brief',
       heading: 'One identity, every touchpoint',
-      lead: 'Butterfly Effect Concepts developed the visual identity and communications system for the 2023 edition of the Financial Innovation and Enterprise Conference (FIE) — a two-day academic and industry gathering hosted by the University of Professional Studies, Accra under the theme “Promoting Sustainable Enterprises in Developing and Emerging Economies”.',
-      meta: FIE_PROJECT.meta
-    },
-    {
-      type: 'text',
-      eyebrow: 'The Context',
-      heading: 'A conference with an international stage',
-      paragraphs: [
-        'FIE 2023 convened academics, policymakers and business leaders at the Kofi Ohene Konadu Auditorium on 14–15 December 2023, in partnership with Birmingham City University, the University of Sunderland and the Institute for Small Business and Entrepreneurship (ISBE).',
-        'An event of this profile needed more than a poster — it needed a coordinated identity that could carry from digital announcements to the physical auditorium without losing clarity or prestige.'
+      lead: 'UPSA hosted two days of academics, policymakers and business leaders. The conference needed one visual language that could carry from the first announcement to the auditorium stage, bold enough for a phone screen and composed enough for ministers and vice-chancellors.',
+      meta: [
+        { label: 'Dates', value: '14–15 December 2023' },
+        { label: 'Venue', value: 'Kofi Ohene Konadu Auditorium, UPSA' },
+        { label: 'Theme', value: 'Promoting Sustainable Enterprises in Developing and Emerging Economies' },
+        { label: 'Partners', value: 'Birmingham City University, University of Sunderland, ISBE' }
       ]
     },
     {
-      type: 'text',
-      eyebrow: 'Creative Direction',
-      heading: 'Insight · Discovery · Impact',
-      paragraphs: [
-        'The identity is built on a deep navy and gold palette: navy for institutional credibility, gold for aspiration and achievement. A faceted origami star motif — growth taking shape — anchors the mark and recurs across every application.',
-        'The system was designed to flex: bold enough for social countdown graphics, restrained enough for a stage shared with ministers, central bank leadership and university vice-chancellors.'
+      type: 'palette',
+      eyebrow: 'Colour',
+      heading: 'Blue for trust, gold for ambition',
+      colours: [
+        { name: 'Conference Blue', hex: '#1D498A', ink: '#FFFFFF' },
+        { name: 'Midnight', hex: '#100E26', ink: '#FFFFFF' },
+        { name: 'Star Gold', hex: '#F7B22D', ink: '#0A0A0A' },
+        { name: 'White', hex: '#FFFFFF', ink: '#0A0A0A' }
       ]
     },
     {
-      type: 'identity',
-      eyebrow: 'Visual Identity & Campaign System',
-      heading: 'The identity system',
-      intro: 'From the core lockup to daily campaign graphics, every asset speaks the same visual language.',
-      identityPair: [FIE_ASSETS.logotypeBlue, FIE_ASSETS.lockupOnWhite],
-      feature: { ...FIE_ASSETS.speakerLineup, caption: 'Speaker lineup announcement — the system applied to a wide social format' },
-      campaignGrid: [
-        { ...FIE_ASSETS.speakersGrid, caption: 'Full speakers announcement' },
-        { ...FIE_ASSETS.happeningToday, caption: 'Event-day countdown graphic' },
-        { ...FIE_ASSETS.thankYou, caption: 'Post-event appreciation graphic' }
-      ],
-      posterPair: [
-        { ...FIE_ASSETS.mainPoster, caption: 'Lead conference poster with the 2023 theme' },
-        { ...FIE_ASSETS.workshopPoster, caption: 'Postgraduate research workshop announcement' }
+      type: 'gallery',
+      eyebrow: 'The Campaign',
+      heading: 'From save the date to thank you',
+      intro: 'The original campaign graphics. Three are shown as new motion studies, timed the way they could play on social media.',
+      items: [
+        still(FIE_ASSETS.dateBanner, 'Conference banner', 'full'),
+        motion('fie-speakers', 1080, 1080, 'Animated speakers announcement: nine speaker cards rise into place one after another', 'Speakers announcement', 'half'),
+        motion('fie-today', 1080, 1080, 'Animated event-day graphic: gold letters spelling today drop in and bounce', 'Event day', 'half'),
+        still(FIE_ASSETS.workshopPoster, 'Postgraduate research workshop', 'half'),
+        motion('fie-thanks', 1080, 1080, 'Animated closing graphic: Thank You writes itself in gold script', 'Closing message', 'half'),
+        still(FIE_ASSETS.speakerLineup, 'Speaker line-up, as used on the stage screens', 'full')
       ]
     },
     {
-      type: 'experience',
-      eyebrow: 'Event Experience',
-      heading: 'Translated into the room',
-      paragraphs: [
-        'Inside the Kofi Ohene Konadu Auditorium, the identity scaled to environmental proportions — speaker screens, stage backdrops and podium branding turned the campaign into a physical space.'
-      ],
-      videos: [
-        { ...FIE_ASSETS.venueFromAudience, poster: FIE_ASSETS.stagePanorama.src },
-        { ...FIE_ASSETS.venueWalkthrough, poster: FIE_ASSETS.stagePanorama.src },
-        { ...FIE_ASSETS.screenPan, poster: FIE_ASSETS.speakerLineup.src }
+      type: 'gallery',
+      eyebrow: 'The Event',
+      heading: 'The identity fills the room',
+      intro: 'Backdrops, side screens and podium turned the campaign into a place.',
+      items: [
+        venue(2, FIE_ASSETS.venueWalkthrough, 'Inside the auditorium', 'full'),
+        venue(1, FIE_ASSETS.venueFromAudience, 'The view from the audience', 'half'),
+        venue(3, FIE_ASSETS.screenPan, 'Speaker screens on the main stage', 'half'),
+        still(FIE_ASSETS.groupPhoto, 'Speakers, dignitaries and the organising team', 'full'),
+        still(FIE_ASSETS.speakerAtPodium, 'A session address', 'third'),
+        still(FIE_ASSETS.audience, 'Delegates following the sessions', 'third'),
+        still(FIE_ASSETS.podiumAddress, 'At the UPSA podium', 'third')
       ]
-    },
-    {
-      type: 'photography',
-      eyebrow: 'Event Photography',
-      heading: 'Two days in December',
-      photos: [
-        { ...FIE_ASSETS.groupPhoto, caption: 'Speakers, dignitaries and the organising team on the FIE 2023 stage' },
-        { ...FIE_ASSETS.speakerAtPodium, caption: 'A session address from the UPSA podium' },
-        { ...FIE_ASSETS.audience, caption: 'Delegates following the sessions in the auditorium' }
-      ]
-    },
-    {
-      type: 'motion',
-      eyebrow: 'Motion & Video',
-      heading: 'The identity in motion',
-      paragraphs: [
-        'A short animated reveal extended the identity into motion, giving the conference a living mark for digital screens and social placements.'
-      ],
-      video: { ...FIE_ASSETS.logoAnimation, poster: FIE_ASSETS.lockupOnWhite.src }
-    },
-    {
-      type: 'reflection',
-      eyebrow: 'Project Reflection',
-      heading: 'Designed to hold the room',
-      paragraphs: [
-        'FIE 2023 shows how a focused identity system can carry an event from the first announcement to the final applause — one language across feeds, posters, screens and the stage itself.',
-        'The full toolkit — lockup, motif, palette and layout rules — kept every touchpoint consistent across two days of programming and an international roster of speakers.'
-      ]
-    },
-    {
-      type: 'related',
-      heading: 'Continue exploring'
     }
   ]
 };

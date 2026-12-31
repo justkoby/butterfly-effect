@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { ArrowUpRight, Pause, Play } from 'lucide-react';
 import SEO from './SEO';
 import ParallaxMedia from './ParallaxMedia';
 import SmartVideo from './SmartVideo';
+import ZoomImage from './ZoomImage';
+import ProjectNav from './ProjectNav';
 import useInView from '../hooks/useInView';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import './ProjectCaseStudyLayout.css';
@@ -150,59 +152,6 @@ function TextSection({ section, index }) {
   );
 }
 
-function IdentitySection({ section, index }) {
-  const id = `cs-section-${index}`;
-  return (
-    <RevealSection ariaLabelledBy={id}>
-      <SectionHeader eyebrow={section.eyebrow} heading={section.heading} id={id} />
-      {section.intro && <p className="cs-section-intro">{section.intro}</p>}
-
-      {/* Identity lockups side by side — kept separate from event photography */}
-      <div className="cs-pair">
-        {section.identityPair.map((asset, idx) => (
-          <figure key={idx} className="cs-framed">
-            <img src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
-          </figure>
-        ))}
-      </div>
-
-      {/* Full-width campaign feature */}
-      <div className="cs-feature-wrap">
-        <ParallaxMedia
-          src={section.feature.src}
-          alt={section.feature.alt}
-          ratio="21 / 9"
-          position="center 30%"
-          intensity={26}
-        />
-        {section.feature.caption && <p className="cs-caption">{section.feature.caption}</p>}
-      </div>
-
-      {/* Campaign graphics — square social formats */}
-      <div className="cs-trio">
-        {section.campaignGrid.map((asset, idx) => (
-          <figure key={idx} className="cs-framed">
-            <img src={asset.src} alt={asset.alt} width={asset.width} height={asset.height} loading="lazy" decoding="async" />
-            {asset.caption && <figcaption className="cs-caption">{asset.caption}</figcaption>}
-          </figure>
-        ))}
-      </div>
-
-      {/* Asymmetric poster row: tall poster + square workshop graphic */}
-      <div className="cs-asymmetric">
-        <figure className="cs-framed">
-          <img src={section.posterPair[0].src} alt={section.posterPair[0].alt} width={section.posterPair[0].width} height={section.posterPair[0].height} loading="lazy" decoding="async" />
-          <figcaption className="cs-caption">{section.posterPair[0].caption}</figcaption>
-        </figure>
-        <figure className="cs-framed">
-          <img src={section.posterPair[1].src} alt={section.posterPair[1].alt} width={section.posterPair[1].width} height={section.posterPair[1].height} loading="lazy" decoding="async" />
-          <figcaption className="cs-caption">{section.posterPair[1].caption}</figcaption>
-        </figure>
-      </div>
-    </RevealSection>
-  );
-}
-
 // Uncropped artwork grid. Each item sets span: 'full' | 'half' | 'third'.
 // Items with a `video` loop silently while on screen; `src` is the poster.
 function GallerySection({ section, index }) {
@@ -225,7 +174,7 @@ function GallerySection({ section, index }) {
             {item.video ? (
               <SmartVideo src={item.video} poster={item.src} ariaLabel={item.alt} paused={paused} style={{ aspectRatio: `${item.width} / ${item.height}` }} />
             ) : (
-              <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+              <ZoomImage src={item.src} alt={item.alt} width={item.width} height={item.height} />
             )}
             <figcaption className="cs-caption">{item.caption}</figcaption>
           </figure>
@@ -235,32 +184,19 @@ function GallerySection({ section, index }) {
   );
 }
 
-function ExperienceSection({ section, index }) {
+function PaletteSection({ section, index }) {
   const id = `cs-section-${index}`;
-  const reduced = usePrefersReducedMotion();
   return (
     <RevealSection ariaLabelledBy={id}>
       <SectionHeader eyebrow={section.eyebrow} heading={section.heading} id={id} />
-      <div className="cs-text-columns">
-        {section.paragraphs.map((copy, idx) => (
-          <p key={idx}>{copy}</p>
+      <ul className="cs-palette">
+        {section.colours.map((colour) => (
+          <li key={colour.hex} style={{ background: colour.hex, color: colour.ink }}>
+            <strong>{colour.name}</strong>
+            <span>{colour.hex}</span>
+          </li>
         ))}
-      </div>
-
-      {/* Vertical venue clips — muted loops, poster fallbacks, viewport-paused */}
-      <div className="cs-video-trio">
-        {section.videos.map((video, idx) => (
-          <div key={idx} className="cs-video-vertical">
-            <SmartVideo
-              src={video.src}
-              poster={video.poster}
-              ariaLabel={video.alt}
-              loop
-              threshold={reduced ? 1 : 0.3}
-            />
-          </div>
-        ))}
-      </div>
+      </ul>
     </RevealSection>
   );
 }
@@ -303,32 +239,6 @@ function PhotographySection({ section, index }) {
   );
 }
 
-function MotionSection({ section, index }) {
-  const id = `cs-section-${index}`;
-  return (
-    <RevealSection ariaLabelledBy={id}>
-      <SectionHeader eyebrow={section.eyebrow} heading={section.heading} id={id} />
-      <div className="cs-text-columns">
-        {section.paragraphs.map((copy, idx) => (
-          <p key={idx}>{copy}</p>
-        ))}
-      </div>
-
-      {/* Wide motion piece */}
-      <div className="cs-feature-wrap">
-        <div className="cs-video-wide">
-          <SmartVideo
-            src={section.video.src}
-            poster={section.video.poster}
-            ariaLabel={section.video.alt}
-            loop
-          />
-        </div>
-      </div>
-    </RevealSection>
-  );
-}
-
 function ReflectionSection({ section, index }) {
   const id = `cs-section-${index}`;
   return (
@@ -354,14 +264,15 @@ function RelatedSection({ section, index }) {
       <span className="cs-eyebrow">Next</span>
       <h2 id={id} className="cs-heading">{section.heading}</h2>
       <div className="cs-related-links">
-        {(section.links || DEFAULT_RELATED).map((link) => (
+        {(section.links || DEFAULT_RELATED).map((link) => link.href ? (
+          <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="outline-button">
+            {link.label} <ArrowUpRight size={16} />
+          </a>
+        ) : (
           <Link key={link.to} to={link.to} className="outline-button">
             {link.label} <ArrowUpRight size={16} />
           </Link>
         ))}
-        <Link to="/projects" className="cta-button">
-          <ArrowLeft size={16} /> Back to Selected Work
-        </Link>
       </div>
     </RevealSection>
   );
@@ -408,17 +319,16 @@ export default function ProjectCaseStudyLayout({ data }) {
           switch (section.type) {
             case 'overview': return <OverviewSection key={index} section={section} />;
             case 'text': return <TextSection key={index} section={section} index={index} />;
-            case 'identity': return <IdentitySection key={index} section={section} index={index} />;
             case 'gallery': return <GallerySection key={index} section={section} index={index} />;
-            case 'experience': return <ExperienceSection key={index} section={section} index={index} />;
+            case 'palette': return <PaletteSection key={index} section={section} index={index} />;
             case 'photography': return <PhotographySection key={index} section={section} index={index} />;
-            case 'motion': return <MotionSection key={index} section={section} index={index} />;
             case 'reflection': return <ReflectionSection key={index} section={section} index={index} />;
             case 'related': return <RelatedSection key={index} section={section} index={index} />;
             default: return null;
           }
         })}
       </div>
+      <ProjectNav />
     </div>
   );
 }

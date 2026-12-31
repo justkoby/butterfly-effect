@@ -9,9 +9,12 @@ import {
   Presentation, 
   Megaphone, 
   Compass, 
-  Sparkles
+  Pause,
+  Play
 } from 'lucide-react';
 import SEO from '../components/SEO';
+import FlyerMarquee from '../components/FlyerMarquee';
+import SmartVideo from '../components/SmartVideo';
 import './AboutPage.css';
 
 const HERO_SLIDES = [
@@ -120,32 +123,10 @@ const PROCESS_STEPS = [
   }
 ];
 
-const FLYER_ROW_1 = [
-  { id: 'f1-1', type: 'image', src: '/optimized/flyers-dstv-poster-copy-v3-1000.webp', title: 'DSTV Campaign' },
-  { id: 'f1-2', type: 'video', src: '/FLYERS/Mannequin_rotating_in_studio_20260909234320.mp4', title: 'Studio Motion — 3D Visual' },
-  { id: 'f1-3', type: 'image', src: '/optimized/flyers-creative-industry-01-1000.webp', title: 'Creative Industry Night' },
-  { id: 'f1-4', type: 'image', src: '/optimized/flyers-grasag-dinner-flyer-v3-copy-1000.webp', title: 'GRASAG Annual Dinner' },
-  { id: 'f1-5', type: 'image', src: '/optimized/flyers-main-poster-copy-1000.webp', title: 'Cultural Festival Poster' },
-  { id: 'f1-6', type: 'video', src: '/FLYERS/the_logo_on_the_girls_shirt_ha.mp4', title: 'Brand Motion — Apparel' },
-  { id: 'f1-7', type: 'image', src: '/optimized/flyers-business-startups-01-1000.webp', title: 'Business Startups Forum' },
-];
-
-const FLYER_ROW_2 = [
-  { id: 'f2-1', type: 'image', src: '/optimized/flyers-flyer-01-1000.webp', title: 'Brand Activation Flyer' },
-  { id: 'f2-2', type: 'image', src: '/optimized/flyers-poster-for-social-media-01-1000.webp', title: 'Social Campaign Series' },
-  { id: 'f2-3', type: 'video', src: '/FLYERS/WhatsApp Video 2026-08-27 at 12.45.15 PM (1).mp4', title: 'Brand Motion Experiment' },
-  { id: 'f2-4', type: 'image', src: '/optimized/flyers-poster-01-01-01-01-1000.webp', title: 'Event Collateral' },
-  { id: 'f2-5', type: 'image', src: '/optimized/flyers-speaker-copy-1000.webp', title: 'Keynote Speaker Showcase' },
-  { id: 'f2-6', type: 'image', src: '/optimized/flyers-design-copy-1000.webp', title: 'Design Series Flyer' },
-  { id: 'f2-7', type: 'image', src: '/optimized/flyers-grasag-dinner-flyer-copy-1000.webp', title: 'Institutional Gala Night' },
-];
-
 export default function AboutPage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [prefersReducedMotion] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
+  const [reelPaused, setReelPaused] = useState(false);
   const timerRef = useRef(null);
 
   // Preload hero images
@@ -286,18 +267,22 @@ export default function AboutPage() {
       </section>
 
       {/* ===================================================================
-          VISUAL FEATURE BREAK — 'imagggeeeea.jpg'
+          STUDIO SHOWREEL — rendered by motion-source/render.py
           Placed before the Core Principles section
           =================================================================== */}
-      <section className="about-feature-break-section" aria-label="Studio Visual Identity Showcase">
+      <section className="about-feature-break-section" aria-label="Studio showreel">
         <div className="section-container">
           <div className="about-feature-break-wrapper">
-            <img 
-              src="/imagggeeeea.jpg" 
-              alt="Butterfly Effect Concepts — Form, Balance, and Metamorphosis" 
-              className="about-feature-break-image"
-              loading="lazy"
+            <SmartVideo
+              src="/motion/studio-reel.mp4"
+              poster="/motion/studio-reel.webp"
+              className="about-reel"
+              paused={reelPaused}
+              ariaLabel="Silent showreel of identity and campaign work: AMACE, Financial Innovation and Enterprise, YouthConnekt Africa, The Jeans Shop, The Bag Shop, Dine with Kravinz, GRASAG-UPSA and DUA Forum, ending on the Butterfly Effect logo"
             />
+            <button type="button" className="fm-toggle" aria-label={reelPaused ? 'Play showreel' : 'Pause showreel'} onClick={() => setReelPaused(!reelPaused)}>
+              {reelPaused ? <Play size={15} /> : <Pause size={15} />}
+            </button>
           </div>
         </div>
       </section>
@@ -421,77 +406,7 @@ export default function AboutPage() {
           6. FLYERS & MOTION SHOWCASE (DUAL-ROW INFINITE SLIDE)
           Image & video slides from the FLYERS folder matching reference
           =================================================================== */}
-      <section className="about-flyers-section" aria-label="Campaigns and Motion Gallery">
-        <div className="about-marquee-container">
-          {/* Row 1 — Slides Left (two identical groups; animating -50% moves exactly one group) */}
-          <div className="about-marquee-track about-marquee-row-1">
-            {[0, 1].map((copyIndex) => (
-              <div
-                key={`row-1-copy-${copyIndex}`}
-                className="about-marquee-group"
-                aria-hidden={copyIndex === 1 ? 'true' : undefined}
-              >
-                {FLYER_ROW_1.map((item) => (
-                  <div key={`${item.id}-${copyIndex}`} className="about-flyer-card">
-                    {item.type === 'video' ? (
-                      <video
-                        src={item.src}
-                        autoPlay={!prefersReducedMotion}
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="about-flyer-media"
-                      />
-                    ) : (
-                      <img
-                        src={item.src}
-                        alt={item.title}
-                        loading="lazy"
-                        className="about-flyer-media"
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2 — Slides Right */}
-          <div className="about-marquee-track about-marquee-row-2">
-            {[0, 1].map((copyIndex) => (
-              <div
-                key={`row-2-copy-${copyIndex}`}
-                className="about-marquee-group"
-                aria-hidden={copyIndex === 1 ? 'true' : undefined}
-              >
-                {FLYER_ROW_2.map((item) => (
-                  <div key={`${item.id}-${copyIndex}`} className="about-flyer-card">
-                    {item.type === 'video' ? (
-                      <video
-                        src={item.src}
-                        autoPlay={!prefersReducedMotion}
-                        loop
-                        muted
-                        playsInline
-                        preload="metadata"
-                        className="about-flyer-media"
-                      />
-                    ) : (
-                      <img
-                        src={item.src}
-                        alt={item.title}
-                        loading="lazy"
-                        className="about-flyer-media"
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FlyerMarquee />
 
       {/* ===================================================================
           7. CTA SECTION — "Let’s Build Something Meaningful"
