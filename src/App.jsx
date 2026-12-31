@@ -5,12 +5,14 @@ import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ProjectsPage from './pages/ProjectsPage';
 import ContactPage from './pages/ContactPage';
+import NotFoundPage from './pages/NotFoundPage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 import EWasteCaseStudyPage from './pages/EWasteCaseStudyPage';
 import AASU2025AnnualReportPage from './pages/AASU2025AnnualReportPage';
 import FIECaseStudyPage from './pages/FIECaseStudyPage';
 import ProjectCaseStudyLayout from './components/ProjectCaseStudyLayout';
 import { AMACE_CASE_STUDY, YOUTHCONNEKT_CASE_STUDY, MOTION_CASE_STUDY } from './data/summitProjects';
+import { BRAND_CASE_STUDIES } from './data/brandCaseStudies';
 import { ArrowRight, MessageCircle, ShoppingBag, ArrowUpRight, Sun, Moon, Menu, X } from 'lucide-react';
 import ThemeToggle from './components/ThemeToggle';
 import './App.css';
@@ -182,9 +184,12 @@ export default function App() {
           <Route path="/work/motion-studies" element={<ProjectCaseStudyLayout key="motion" data={MOTION_CASE_STUDY} />} />
           <Route path="/projects/motion-studies" element={<Navigate to="/work/motion-studies" replace />} />
           <Route path="/projects/youthconnekt-africa-summit-2021" element={<Navigate to="/work/youthconnekt-africa-summit-2021" replace />} />
+          {BRAND_CASE_STUDIES.map((data) => (
+            <Route key={data.path} path={data.path} element={<ProjectCaseStudyLayout key={data.path} data={data} />} />
+          ))}
           <Route path="/projects/:id" element={<ProjectDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 

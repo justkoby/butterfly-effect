@@ -1,8 +1,16 @@
 {
-  "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/work",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/projects/:slug(financial-innovation-and-enterprise|amace-2023|youthconnekt-africa-summit-2021|motion-studies|the-jeans-shop-gh|the-bag-shop-gh|kravinz-catering|grasag-upsa|democrat-union-of-africa|stable-plus|e-waste-management-report|aasu-2025-annual-report)",
+      "destination": "/work/:slug",
+      "permanent": true
     }
   ]
 }

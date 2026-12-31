@@ -359,7 +359,231 @@ def grasag():
         return cv2.warpAffine(np.clip(cv, 0, 255), np.float32([[s, 0, 700*(1-s)], [0, s, 500*(1-s)]]), (W, W), borderMode=cv2.BORDER_REPLICATE)
     return f, D, 5.6
 
-CLIPS = {'amace-logo': amace_logo, 'amace-type': amace_type, 'amace-skyline': amace_skyline, 'amace-concert': amace_concert, 'amace-register': amace_register, 'youthconnekt': youthconnekt, 'stillwaters': stillwaters, 'asys': asys, 'kravinz': kravinz, 'ododoc': ododoc, 'teranga': teranga, 'grasag': grasag}
+# ---------------------------------------------------------------- FIE 2023
+NV, GO = (18, 26, 66), (247, 178, 45)
+def sweep(cv, area, p, w=55):            # gold light passing over lit artwork
+    if 0 < p < 1:
+        H, W = area.shape; yy, xx = np.mgrid[0:H, 0:W]; cv += (np.exp(-((xx+yy*.45-(p*(W*1.7)-200))/w)**2)*120*area)[..., None]*np.array((1, .9, .62), np.float32)
+def fie_logo():
+    im = load('fielogo'); bg = np.median(im[:150].reshape(-1, 3), 0); a = matte(im, solid(1280, 720, bg), 14, 60, False); aw = poly(im.shape, [(581,345),(703,345),(703,384),(581,384)]); t = a*(1-aw); D = 7
+    sl, sr = L(im, a, (262,185,428,490)), L(im, a, (856,185,1018,490)); fin, inn, ent = L(im, t, (436,196,860,284)), L(im, t, (436,284,860,352)), L(im, t, (436,352,860,446)); an = L(im, aw, (578,342,708,388)); conf = L(im, a, (436,448,846,478)); tag = L(im, a, (290,505,985,545))
+    def f(t):
+        cv = solid(1280, 720, NV); panel(cv, GO, P(t, .05, .75)); panel(cv, bg, P(t, .25, .75)); p = P(t, .8, .9); sw = 2.2*math.sin((t-1.7)*1.9)*P(t, 1.7, .5)*(1-P(t, 5, .4))
+        if p > 0:
+            for st, d in ((sl, 1), (sr, -1)): st.draw(cv, dx=d*300*(1-back(p, 1.1)), sc=max(.02, back(p, 1.1)), rot=-d*170*(1-out(p))+d*sw, o=clamp(p*4))
+        for l, b in ((fin, 1.15), (inn, 1.27), (ent, 1.39)): l.rise(cv, P(t, b, .65))
+        an.draw(cv, wipe=out(P(t, 1.75, .45))) if t > 1.75 else None; conf.draw(cv, wipe=out(P(t, 1.8, .7))); tag.draw(cv, wipe=io(P(t, 2.1, .9)))
+        sweep(cv, a, P(t, 3.2, 1.3)); panel(cv, GO, P(t, 5.8, .8)); panel(cv, NV, P(t, 6.0, .8)); return cv
+    return f, D, 3.1
+def fie_poster(name, boxes, lo=16, hi=60, band=None):
+    im = load(name); H, W = im.shape[:2]; m = np.zeros((H, W), np.float32)
+    for x0, y0, x1, y1 in boxes.values(): m[y0:y1, x0:x1] = 1
+    plate = inpaint(im, m, 5)
+    if band: plate[band-2:] = plate[band-3]
+    a = matte(im, plate, lo, hi, False); return im, plate, a, {n: L(im, a, b) for n, b in boxes.items()}
+def fie_today():
+    X = [165, 264, 409, 561, 707, 858, 932]; B = dict(par=(90,38,1000,110), logo=(112,156,502,346), theme=(518,165,1020,348), it=(452,404,618,486), hap=(294,498,786,594), today=(150,606,950,900))
+    im, plate, a, l = fie_poster('fietoday', B, 12, 52, 957); W = 1080; ch = [L(im, a, (X[i], 606, X[i+1], 868)) for i in range(6)]; bar = L(im, np.ones((W, W), np.float32), (0, 957, W, W)); g = a*(np.mgrid[0:W, 0:W][0] > 600); D = 6.5
+    def f(t):
+        cv = plate.copy(); q = P(t, 5.7, .5); o = 1-q; bar.draw(cv, dy=126*(1-out(P(t, .2, .7)))+126*io(P(t, 5.7, .6)))
+        l['par'].draw(cv, wipe=out(P(t, .3, .8)), o=o); l['logo'].draw(cv, sc=.9+.1*out(P(t, .35, .7)), o=P(t, .35, .4)*o); l['theme'].draw(cv, wipe=out(P(t, .7, .8)), o=o)
+        if q == 0: l['it'].rise(cv, P(t, 1.1, .5)); l['hap'].rise(cv, P(t, 1.3, .55))
+        else: l['it'].draw(cv, o=o); l['hap'].draw(cv, o=o)
+        for i, c in enumerate(ch):
+            p = P(t, 1.75+i*.1, .6); hop = abs(math.sin(math.pi*P(t, 3.1+i*.09, .42)))*26; c.draw(cv, dy=-150*(1-back(p, 1.6))-hop, rot=(-14 if i % 2 else 14)*(1-out(p)), o=clamp(p*4)*o)
+        settle(cv, im, P(t, 4.1, .25)*(q == 0)); sweep(cv, g, P(t, 4.3, 1.1)); return cv
+    return f, D, 4.4
+def fie_thanks():
+    B = dict(logo=(220,72,826,308), tag=(236,332,806,360), thank=(236,424,806,650), you=(236,650,806,892), par=(70,968,1015,1044)); im, plate, a, l = fie_poster('fiethanks', B, 12, 50); W = 1080; g = np.zeros((W, W), np.float32); g[424:892, 236:806] = a[424:892, 236:806]; rn = np.random.default_rng(3).random((46, 4)); script = L(im, g, (236, 424, 806, 892)); D = 6.5
+    def f(t):
+        cv = plate.copy(); o = 1-P(t, 5.7, .55); p = P(t, .2, .8); l['logo'].draw(cv, sc=max(.01, .86+.14*back(p)), o=clamp(p*3)*o); l['tag'].draw(cv, wipe=io(P(t, .7, .8)), o=o); l['par'].draw(cv, wipe=out(P(t, .9, .9)), o=o)
+        script.draw(cv, wipe=io(P(t, 1.2, 1.7)), o=o); settle(cv, im, P(t, 3, .3)*(o == 1)); sweep(cv, g*o, P(t, 3.3, 1.4)); glow = np.zeros((W, W), np.float32)
+        for x, y, z, k in rn: u = (t/D+z) % 1; cv2.circle(glow, (int(x*W), int(W*(.35+y*.6-u*.12))), 1+int(k*3), float(math.sin(math.pi*u)**2*.8), -1, cv2.LINE_AA)
+        cv += cv2.GaussianBlur(glow, (0, 0), 1.2)[..., None]*np.array((255, 205, 110), np.float32); return cv
+    return f, D, 3.1
+def fie_speakers():
+    T = [(x, 368, x+188, 657) for x in (145, 345, 545, 745)]+[(x, 675, x+188, 964) for x in (50, 250, 450, 650, 847)]; B = dict(par=(125,18,965,86), logo=(140,118,480,288), theme=(508,125,960,288), sp=(125,308,965,342)); W = 1080
+    im, plate, a, l = fie_poster('fiespeakers', {**B, **{f't{i}': (b[0]-3, b[1]-3, b[2]+3, b[3]+3) for i, b in enumerate(T)}}, 14, 56, 993); one = np.ones((W, W), np.float32); tl = [L(im, one, b) for b in T]; bar = L(im, one, (0, 993, W, W)); D = 7
+    def f(t):                              # portraits move only as whole cards
+        cv = plate.copy(); o = 1-P(t, 6.2, .5); bar.draw(cv, dy=90*(1-out(P(t, .2, .7)))+90*io(P(t, 6.2, .6)))
+        l['par'].draw(cv, wipe=out(P(t, .2, .8)), o=o); l['logo'].draw(cv, sc=.9+.1*out(P(t, .3, .7)), o=P(t, .3, .4)*o); l['theme'].draw(cv, wipe=out(P(t, .6, .8)), o=o); l['sp'].draw(cv, wipe=io(P(t, .9, .8)), o=o)
+        for i, c in enumerate(tl): p = P(t, 1.3+i*.13, .7); c.draw(cv, dy=130*(1-out(p)), sc=max(.05, .8+.2*back(p)), rot=(5 if i % 2 else -5)*(1-out(p)), o=clamp(p*3)*o)
+        settle(cv, im, P(t, 3.6, .25)*(o == 1)); return cv
+    return f, D, 4.5
+
+# ---------------------------------------------------------------- Retail & food: The Jeans Shop GH, Kravinz, The Bag Shop GH
+def over(cv, m, c): m = m[..., None]; cv *= 1-m; cv += np.array(c, np.float32)*m
+def swing(t, a, k=1.3, w=5.2): return a*math.exp(-k*t)*math.cos(w*t) if t > 0 else a
+def jeans_break():
+    im = load('jeansbreak'); W = 1080; c = (523, 38); strip = im[:, :176]; row = np.hstack([strip, strip[:, ::-1]]); fill = np.tile(row, (1, 4, 1))[:, :W]
+    sign = poly(im.shape, [(281,240),(284,232),(292,228),(716,178),(728,179),(736,190),(763,432),(762,443),(752,450),(328,500),(316,499),(309,488)]); ln = np.zeros((W, W), np.uint8)
+    for b, e in (((506, 44), (421, 226)), ((543, 46), (594, 206))): cv2.line(ln, b, e, 255, 11, cv2.LINE_AA)
+    lite = np.clip((im.min(2)-105)/50, 0, 1); sa = np.maximum(sign, ln/255.*lite*(1-disc(im.shape, c, 20))); knob = L(im, disc(im.shape, c, 21.5), (495, 10, 550, 66)); S = L(im, sa, (270, 30, 775, 510)); sh = cv2.GaussianBlur(sign, (0, 0), 14); SH = L(solid(W, W, 0), sh, (225, 130, 825, 560))
+    B = dict(dear=(175,555,495,610), off=(175,618,785,660), d1=(175,680,470,772), to=(500,704,548,738), d2=(565,680,872,772), rule=(180,810,908,820), res=(180,842,908,880), both=(180,896,790,928)); a = np.zeros((W, W), np.float32); m = np.clip((cv2.GaussianBlur(im, (0, 0), .8).max(2)-120)/70, 0, 1)
+    for x0, y0, x1, y1 in B.values(): a[y0:y1, x0:x1] = m[y0:y1, x0:x1]
+    hide = np.clip(cv2.GaussianBlur(cv2.dilate(np.maximum(a, np.maximum(sa, disc(im.shape, c, 24))), np.ones((11, 11))), (0, 0), 2)+np.clip(sh*1.6, 0, 1), 0, 1)[..., None]; plate = im*(1-hide)+fill*hide; l = {n: L(im, a, b) for n, b in B.items()}; D = 7
+    def f(t):
+        cv = plate.copy(); q = io(P(t, 6.2, .65)); o = 1-P(t, 6.1, .5); p = P(t, .35, .5); dy = -560*(1-out(p))-600*q; r = swing(t-.55, 17)*(1 if t > .35 else 0)
+        SH.draw(cv, dx=6, dy=dy+14, rot=r, o=.62, about=c); S.draw(cv, dy=dy, rot=r, about=c); knob.pop(cv, P(t, .05, .4)*(1-q)) if q < 1 else None
+        for n, b, d in (('dear', 1.5, .5), ('off', 1.7, .7), ('d1', 2.0, .6), ('to', 2.3, .3), ('d2', 2.35, .6), ('rule', 2.7, .6), ('res', 2.9, .7), ('both', 3.15, .7)): l[n].draw(cv, wipe=out(P(t, b, d)) if P(t, b, d) < 1 else None, o=o*(t > b))
+        return cv
+    return f, D, 5.6
+def jeans_clearance():
+    im = load('jeansclearance'); W = 1080; H = W; tg = poly(im.shape, [(792,282),(893,350),(888,374),(768,531),(692,538),(676,530),(660,490),(660,464)]); tex = poly(im.shape, [(335,272),(540,243),(715,212),(715,395),(700,400),(660,462),(600,468),(365,506)])*(1-cv2.dilate(tg, np.ones((13, 13)))); low = poly(im.shape, [(268,720),(290,680),(340,655),(340,560),(368,512),(600,470),(662,466),(735,590),(735,650),(835,660),(832,800),(700,800),(552,850),(290,815)])*(1-tg)
+    lid = poly(im.shape, [(340,140),(430,120),(425,70),(500,28),(600,28),(660,75),(655,120),(740,145),(740,212),(540,242),(340,208)]); m = np.zeros((H, W), np.float32); m[22:225, 325:755] = 1; m[215:890, 262:925] = 1; m[880:1042, 250:835] = 1; plate = inpaint(im, m, 5); full = matte(im, plate, 26, 80); ink = matte(im, plate, 26, 90, False)
+    b = dict(lid=(335,22,745,245), low=(262,462,838,852)); lidL = L(im, full*lid, b['lid']); box = L(im, np.maximum(full, 0)*low, b['low']); tagL = L(im, tg, (655, 278, 896, 541)); tagS = L(solid(W, H, (110, 70, 0)), cv2.GaussianBlur(tg, (0, 0), 9)*.6, (630, 255, 930, 570)); ta = ink*tex; T = L(im, ta, (340, 215, 718, 508)); sh = np.zeros((H, W), np.float32); cv2.ellipse(sh, (548, 835), (215, 22), 0, 0, 360, .42, -1); sh = L(solid(W, H, (120, 70, 0)), cv2.GaussianBlur(sh, (0, 0), 14), (270, 770, 830, 900))
+    l = {n: L(im, ink, x) for n, x in dict(a=(255,888,832,926), b=(255,928,588,985), c=(588,926,816,990), d=(320,1002,750,1040)).items()}; D = 7
+    def f(t):
+        cv = plate.copy(); q = io(P(t, 6.25, .6)); o = 1-P(t, 6.15, .45); rise = 640*(1-out(P(t, .1, .7)))+640*q; sq = .05*math.sin(math.pi*P(t, 1.15, .3)); op = P(t, 1.4, .75); shut = 330*(1-back(op, 1.5)); hov = 6*math.sin((t-2.2)*2)*P(t, 2.2, .5)*(1-P(t, 5, .4)); sh.draw(cv, o=(1-q)*P(t, .5, .4))
+        p = P(t, 1.5, .7)
+        if p > 0: T.draw(cv, dy=230*(1-back(p, 1.4)), sc=max(.05, .25+.75*back(p, 1.4)), o=clamp(p*3)*o)
+        box.draw(cv, dy=rise+rise*0, sc=1+sq, sy=1-sq, about=(548, 842)); lidL.draw(cv, dy=rise+shut+hov+sq*300*(op == 0)-0*q, rot=-7*math.sin(math.pi*op))
+        p = P(t, 2.25, .5); r = swing(t-2.35, -26, 1.5, 6)*(t > 2.35) if p > 0 else 0
+        for x, k in ((tagS, 8), (tagL, 0)): x.draw(cv, dx=k, dy=k+rise*(q > 0), sc=max(.01, back(p)), rot=r, o=clamp(p*4), about=(697, 510))
+        for n, s in (('a', 2.7), ('b', 2.9), ('d', 3.4)): l[n].draw(cv, wipe=out(P(t, s, .7)), o=o)
+        p = P(t, 3.15, .5); l['c'].draw(cv, sc=max(.01, back(p)), o=clamp(p*4)*o); settle(cv, im, P(t, 5, .25)*(1-P(t, 5.9, .2))); return cv
+    return f, D, 5.5
+def jeans_anniversary():
+    im = load('jeansanniversary'); W = 1080; zone = poly(im.shape, [(0,300),(415,168),(450,190),(510,395),(480,470),(300,520),(75,560),(40,520),(0,400)]); m = np.zeros((W, W), np.float32); B = dict(enj=(82,568,168,592), pink=(82,595,470,715), all=(82,724,528,762), st=(82,828,308,853), dt=(82,862,530,890)); one = m.copy()
+    for x0, y0, x1, y1 in B.values(): m[y0:y1, x0:x1] = 1
+    src = im.copy(); src[200:1018, :50] = np.median(im[560:900, 50:80].reshape(-1, 3), 0); plate = inpaint(src, np.maximum(m, zone), 3); plate[:, :47] = im[600:640, :46].mean((0, 1)); keep = (1-np.maximum(m, zone))[..., None]; plate = np.where(keep > .99, im, plate); g = np.clip((im[..., 1]-im[..., 0]+8)/22, 0, 1)*zone; b = np.pad((g > .4).astype(np.uint8), 1); b = cv2.morphologyEx(b, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)); fl = b.copy(); cv2.floodFill(fl, None, (0, 0), 2); tk = cv2.GaussianBlur(((fl != 2)[1:-1, 1:-1]).astype(np.float32), (0, 0), .8)
+    cut = poly(im.shape, [(324,150),(700,150),(700,600),(402,435),(324,218)]); main = L(im, tk*(1-cut), (0, 165, 420, 560)); stub = L(im, tk*cut, (318, 165, 515, 445)); shd = L(solid(W, W, (90, 55, 0)), cv2.GaussianBlur(tk, (0, 0), 12)*.45, (0, 140, 550, 600)); ink = matte(im, plate, 40, 110, False); l = {n: L(im, ink, x) for n, x in B.items() if n != 'pink'}; one[595:715, 82:470] = np.clip((np.abs(im-plate).max(2)-30)/50, 0, 1)[595:715, 82:470]; pk = L(im, one, B['pink']); rn = np.random.default_rng(5).random((34, 6)); COL = [(0, 104, 56), (222, 27, 95), (45, 60, 160), (245, 140, 30)]; D = 7; piv = (362, 322)
+    def f(t):
+        cv = plate.copy(); q = io(P(t, 6.2, .6)); o = 1-P(t, 6.15, .45); p = P(t, .2, .8); dx = -620*(1-back(p, 1.1))-620*q; r = -24*(1-out(p)); tear = math.sin(math.pi*P(t, 3.7, 1.1)); jig = 1.2*math.sin(t*40)*(1 if 3.5 < t < 3.75 else 0)
+        for x, y, z, k, w, c in rn:        # ticket confetti, behind the ticket and copy
+            u = P(t, .7+z*1.4, 2.4+k)
+            if 0 < u < 1:
+                e = cv2.boxPoints(((x*520, -30+1150*u), (10+14*w, (7+9*w)*abs(math.cos(u*9+c*6))+1), 360*u*(c-.5)*3)); mk = poly(im.shape, e*1.); over(cv, mk, COL[int(c*4)])
+        shd.draw(cv, dx=dx+8, dy=16, rot=r, about=piv); main.draw(cv, dx=dx, rot=r+jig, about=piv); stub.draw(cv, dx=dx+30*tear, dy=-10*tear, rot=r+jig+9*tear, about=piv if tear == 0 else (402, 432))
+        l['enj'].draw(cv, wipe=out(P(t, 1.0, .4)), o=o); p = P(t, 1.15, .6); pk.draw(cv, sc=max(.01, back(p)), o=clamp(p*4)*o)
+        for n, s in (('all', 1.6), ('st', 1.95), ('dt', 2.15)): l[n].draw(cv, wipe=out(P(t, s, .7)), o=o)
+        return cv
+    return f, D, 5.6
+def kravinz_event():
+    im = load('kravinzsecond'); W = 1080; c, R = (535.5, 336), 176; B = dict(lg=(365,22,650,122), fk=(266,170,344,496), sp=(724,170,814,496), ed=(305,530,772,620), da=(218,628,538,722), lo=(598,628,884,722), ar=(822,444,888,524)); F = [(48,138,128,212), (0,285,72,392), (995,138,1080,284), (942,382,992,446), (36,526,112,598), (972,512,1036,572)]; m = np.zeros((W, W), np.float32)
+    for x0, y0, x1, y1 in list(B.values())+F: m[y0:y1, x0:x1] = 1
+    dk = disc(im.shape, c, R); hp = poly(im.shape, [(348,205),(350,165),(385,138),(445,136),(470,160),(528,170),(532,215),(505,248),(482,264),(440,266),(402,282),(384,292),(386,245),(350,235)]); leaf = poly(im.shape, [(648,488),(662,462),(690,456),(696,478),(684,512),(652,516)]); m = np.maximum(m, np.maximum(cv2.dilate(dk, np.ones((9, 9))), np.maximum(hp, leaf))); plate = inpaint(im, m, 7); a = matte(im, plate, 26, 80, False); soft = matte(im, plate, 10, 60, False)
+    yel = np.median(im[430:438, 380:440].reshape(-1, 3), 0); ink = np.clip((np.abs(im-yel).max(2)-34)/60, 0, 1); disk = L(solid(W, W, yel), dk, (355, 155, 716, 516)); word = L(im, ink*dk*(1-hp)*(1-leaf), (370, 262, 690, 425)); smile = L(im, ink*dk*(1-leaf), (440, 432, 636, 496)); hat = L(im, np.where(dk > .5, ink, a)*hp, (346, 134, 534, 294)); lf = L(im, np.where(dk > .5, ink, a)*leaf, (646, 454, 698, 518)); l = {n: L(im, a, b) for n, b in B.items()}; fl = [L(im, soft, b) for b in F]+[lf]; yy = np.mgrid[0:W, 0:W][0]; low = np.clip((yy-690)/90, 0, 1)[..., None].astype(np.float32); D = 7
+    def f(t):
+        cv = plate.copy(); lit = .12+.88*io(P(t, 2.0, 1.1))*(1-P(t, 6.4, .5)); cv *= 1-low*(1-lit); q = io(P(t, 6.2, .6)); o = 1-P(t, 6.2, .4); k = max(.01, 1-q); l['lg'].draw(cv, dy=-30*(1-out(P(t, .1, .6))), o=P(t, .1, .5)*o); p = P(t, .3, .65)
+        if p > 0: disk.draw(cv, sc=max(.01, back(p))*k)
+        for n, s, d in (('fk', .7, -1), ('sp', .8, 1)): p = P(t, s, .7); l[n].draw(cv, dx=d*330*(1-back(p, 1.3)), rot=d*(200*(1-out(p))+3*math.sin((t-2.6)*4)*P(t, 2.6, .4)*(1-P(t, 5.4, .4))), o=clamp(p*4)*o)
+        word.draw(cv, wipe=io(P(t, 1.2, .9)), o=o, sc=k, about=c); smile.draw(cv, wipe=out(P(t, 1.8, .5)), o=o, sc=k, about=c); p = P(t, 1.4, .6); hat.draw(cv, dy=-330*(1-back(p, 1.2)), rot=-26*(1-out(p)), o=clamp(p*4)*o)
+        for i, x in enumerate(fl): p = P(t, 1.7+i*.08, .8); x.draw(cv, dx=(x.c[0]-540)*.35*(1-out(p)), dy=-160*(1-out(p))+9*math.sin(t*1.7+i*1.3)*P(t, 2.6, .6)*(1-P(t, 5.4, .4)), rot=(70*(1-out(p))+8*math.sin(t*1.3+i)*P(t, 2.6, .6)*(1-P(t, 5.4, .4)))*(1 if i % 2 else -1), o=clamp(p*3)*o)
+        l['ed'].draw(cv, wipe=io(P(t, 2.1, .9)), o=o); l['da'].draw(cv, wipe=out(P(t, 2.6, .6)), o=o); l['lo'].draw(cv, wipe=out(P(t, 2.85, .6)), o=o); l['ar'].draw(cv, wipe=out(P(t, 3.1, .4)), o=o); return cv
+    return f, D, 5.9
+def bag_december():
+    im = load('bagflyer1'); W = 1080; tree = poly(im.shape, [(533,0),(548,0),(712,337),(679,372),(818,615),(744,668),(828,893),(613,893),(613,1015),(448,1015),(448,895),(197,895),(309,668),(205,612),(341,360),(313,341)]); B = dict(star=(466,228,566,328), big=(436,366,570,464), dec=(302,466,702,532), sub=(308,533,702,556), ph=(284,586,748,646), rule=(398,694,628,712), info=(412,742,618,796), con=(262,814,784,870)); tm = np.zeros((W, W), np.float32)
+    for x0, y0, x1, y1 in B.values(): tm[y0:y1, x0:x1] = 1
+    fm = tm.copy(); fm[765:905, 515:640] = 1; red = inpaint(im, np.maximum(fm, 1-tree), 9); flat = np.median(im[720:740, 420:600].reshape(-1, 3), 0); yy, xx = np.mgrid[0:W, 0:W]; bg = flat*(1.06-.3*np.hypot((xx-540)/760, (yy-560)/760)**2)[..., None].astype(np.float32); a = matte(im, red, 22, 80, False); l = {n: L(im, a, b) for n, b in B.items()}; one = 1-tree; left = one.copy(); parts = []
+    G = [([(-9,-9),(541,-9),(313,342),(0,168)], (-1, -.5)), ([(541,-9),(1090,-9),(1090,424),(950,214),(712,338)], (1, -.5)), ([(-9,160),(313,338),(345,360),(207,614),(-9,520)], (-1, .1)), ([(712,335),(950,212),(1090,422),(1090,530),(818,613),(676,365)], (1, .1)), ([(-9,518),(207,612),(312,668),(166,944),(-9,868)], (-1, .3)), ([(1090,528),(818,612),(740,668),(850,950),(1090,866)], (1, .3)), ([(-9,860),(166,944),(202,962),(130,1090),(-9,1090)], (-1, .8)), ([(1090,860),(850,950),(838,962),(905,1090),(1090,1090)], (1, .8)), ([(-9,-9),(1090,-9),(1090,1090),(-9,1090)], (0, 1))]
+    for pts, d in G:
+        m = np.minimum(poly(im.shape, pts), left); left = left-m; ys, xs = np.where(m > .02); bx = (xs.min(), ys.min(), xs.max()+1, ys.max()+1); s = cv2.GaussianBlur(m, (0, 0), 12)*.55; parts.append((L(im, m, bx), L(solid(W, W, (45, 0, 8)), s, (bx[0]-36, bx[1]-36, bx[2]+36, bx[3]+36)), d))
+    goldA = np.zeros((W, W), np.float32); goldA[228:532, 302:702] = (a*tree)[228:532, 302:702]; D = 7
+    def f(t):
+        cv = bg.copy(); o = 1-P(t, 6.1, .4)
+        for i, (x, s, d) in enumerate(parts):
+            p = 1-out(P(t, .1+i*.13, .95)); e = io(P(t, 6.2+(8-i)*.02, .6)); v = 680*(p+e)
+            s.draw(cv, dx=d[0]*v, dy=d[1]*v+8, rot=d[0]*10*(p+e)); x.draw(cv, dx=d[0]*v, dy=d[1]*v, rot=d[0]*10*(p+e))
+        settle(cv, im*(1-fm[..., None])+red*fm[..., None], P(t, 1.75, .6)*(1-P(t, 5.95, .3))); p = P(t, 1.7, .8); l['star'].draw(cv, dy=-300*(1-back(p, 1.3)), rot=200*(1-out(p)), o=clamp(p*4)*o)
+        l['big'].draw(cv, dy=22*(1-out(P(t, 2.4, .7))), o=P(t, 2.4, .5)*o); l['dec'].draw(cv, wipe=io(P(t, 2.6, .9)), o=o)
+        for n, s in (('sub', 3.1), ('ph', 3.3), ('rule', 3.6), ('con', 3.9)): l[n].draw(cv, wipe=out(P(t, s, .8)), o=o)
+        p = P(t, 3.7, .5); l['info'].draw(cv, sc=max(.01, back(p)), o=clamp(p*4)*o); settle(cv, im, P(t, 4.7, .3)*(1-P(t, 5.95, .25))); sweep(cv, goldA*o, P(t, 4.8, 1.1)); return cv
+    return f, D, 5.9
+
+# ---------------------------------------------------------------- GRASAG-UPSA & Democrat Union of Africa
+def grasag_pattern():
+    im = load('grasaghex'); H, W = im.shape[:2]; bg = np.median(im[300:400].reshape(-1, 3), 0); g = cv2.GaussianBlur(im[280:410], (0, 0), 1); plate = solid(W, H, bg); a = matte(im, plate, 14, 60, False); C = [(8,700),(152,665),(301,630),(450,603),(600,566),(742,536),(867,532),(83,813),(238,778),(386,750),(532,716),(681,684),(814,663),(20,962),(171,926),(876,792),(96,1077),(250,1045),(322,895),(470,861),(618,827),(757,804),(404,1005),(556,962),(698,935)]
+    m = np.zeros((H, W), np.float32)
+    for x, y in C: cv2.fillPoly(m, [np.array([(x-32,y-56),(x+36,y-56),(x+36,y-38),(x+30,y+54),(x-36,y+54),(x-36,y-38)], np.int32)], 1.)
+    sy = [L(im, a*m, (x-42, y-60, x+42, y+60)) for x, y in C]; pat = a*(1-m); pat[:400] = 0; pat[985:1100, 480:805] = 0; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); dist = xx*.8+(H-yy)*.75; ds = [x*.8+(H-y)*.75 for x, y in C]
+    l = {n: L(im, a, b) for n, b in dict(sh=(98,118,220,264), b1=(225,120,236,252), seal=(240,112,374,262), b2=(386,120,397,252), nm=(408,130,782,180), s1=(408,184,805,212), s2=(408,212,805,242), yr=(570,1016,714,1072), r1=(482,1038,562,1052), r2=(724,1036,802,1052)).items()}; ink = a*(im[..., 0] > im[..., 2]); D = 7
+    def f(t):
+        cv = plate.copy(); o = 1-P(t, 6.2, .5); w = 150+1350*io(P(t, .1, 2.2)); e = 1500*io(P(t, 5.9, 1.0)); mk = pat*np.clip((w-dist)/70, 0, 1)*np.clip((dist-e)/70, 0, 1) if e else pat*np.clip((w-dist)/70, 0, 1); cv = cv*(1-mk[..., None])+im*mk[..., None]
+        for x, d in zip(sy, ds):
+            p = clamp((w-d)/230) if t < 5.9 else 1-clamp((e-d+90)/180); x.pop(cv, p, -40 if t < 5.9 else 0)
+        l['sh'].pop(cv, P(t, 1.6, .6)*(o == 1) or 0) if o == 1 else l['sh'].draw(cv, o=o); l['seal'].pop(cv, P(t, 1.8, .6), 60) if o == 1 else l['seal'].draw(cv, o=o)
+        for n, s in (('b1', 1.9), ('b2', 2.1)): l[n].draw(cv, sc=1, sy=max(.01, out(P(t, s, .5))), o=o*(t > s))
+        if o == 1: l['nm'].rise(cv, P(t, 2.2, .6)); l['yr'].rise(cv, P(t, 2.9, .6))
+        else: l['nm'].draw(cv, o=o); l['yr'].draw(cv, o=o)
+        for n, s in (('s1', 2.5), ('s2', 2.65), ('r1', 3.1), ('r2', 3.1)): l[n].draw(cv, wipe=out(P(t, s, .7)), o=o)
+        s = P(t, 3.6, 1.8)
+        if 0 < s < 1: cv += (np.exp(-((dist-s*1700)/70)**2)*110*ink)[..., None]*np.array((1, .9, .6), np.float32)
+        return cv
+    return f, D, 5.6
+def dua_conference():
+    im = load('duaconference'); W, H = 1280, 720; B = dict(org=(440,298,842,319), ttl=(330,319,950,360), city=(440,362,840,382), th=(580,389,694,413), l1=(465,417,806,440), l2=(545,440,730,459), dt=(430,496,584,561), ve=(598,496,850,561), par=(432,598,848,664), soc=(216,684,1064,706)); m = np.zeros((H, W), np.float32)
+    for x0, y0, x1, y1 in B.values(): m[y0:y1, x0:x1] = 1
+    plate = inpaint(im, m, 5); a = matte(im, plate, 18, 70, False); l = {n: L(im, a, b) for n, b in B.items()}; full = np.ones((H, W), np.float32)
+    for n in ('dt', 've', 'par'): l[n] = L(im, full, B[n])
+    em = np.maximum(disc(im.shape, (641, 212), 95)*(np.mgrid[0:H, 0:W][0] < 268), poly(im.shape, [(566,272),(600,250),(650,240),(732,240),(728,262),(700,280),(664,287),(620,278)])); E = L(im, em, (540, 112, 742, 292)); c = (641, 212); nv = (16, 30, 72); D = 7
+    def f(t):
+        cv = solid(W, H, nv); q = io(P(t, 6.2, .6)); o = 1-P(t, 6.1, .3)
+        for col, s in (((9, 66, 206), .75), ((226, 40, 40), .87), ((4, 134, 66), .99)): r = 1000*io(P(t, s, .9)); over(cv, disc(cv.shape, c, r), col) if r > 1 and t < 2.2 else None
+        r = 1000*io(P(t, 1.12, .95))*(1-q); mk = disc(cv.shape, c, r)[..., None] if r > 1 else 0; cv = cv*(1-mk)+plate*mk
+        p = P(t, .15, .7); E.draw(cv, sc=max(.01, back(p))*(1+.35*(1-io(P(t, .9, .8))))*max(.01, 1-q), rot=-50*(1-out(p)), o=clamp(p*4))
+        for n, s in (('org', 1.9), ('city', 2.4), ('l1', 2.85), ('l2', 3.0), ('soc', 3.9)): l[n].draw(cv, wipe=out(P(t, s, .7)), o=o)
+        if o == 1: l['ttl'].rise(cv, P(t, 2.0, .7))
+        else: l['ttl'].draw(cv, o=o)
+        p = P(t, 2.6, .5); l['th'].draw(cv, sc=max(.01, back(p)), o=clamp(p*4)*o)
+        for n, s, d in (('dt', 3.2, -1), ('ve', 3.35, 1)): p = P(t, s, .6); l[n].draw(cv, dx=d*60*(1-out(p)), o=clamp(p*2)*o)
+        p = P(t, 3.6, .6); l['par'].draw(cv, dy=26*(1-out(p)), o=clamp(p*2)*o); return cv
+    return f, D, 5.5
+def dua_forum():
+    im = load('duaforum'); W, H = 1280, 720; bg = np.median(im[:40].reshape(-1, 3), 0); g = solid(W, H, bg); a = matte(im, g, 8, 40, False); fp = poly(im.shape, [(492,440),(506,416),(522,396),(560,353),(600,337),(640,333),(690,345),(740,372),(800,391),(842,384),(832,404),(800,440),(745,470),(690,480),(640,470),(580,440),(530,430)]); sol = np.maximum(a, disc(im.shape, (640, 281), 208)*(1-fp))*(np.mgrid[0:H, 0:W][0] < 482); wh = np.clip((im.min(2)-150)/60, 0, 1)*(1-fp); wh[:160] = 0; wh[362:] = 0
+    base = np.where(cv2.dilate(fp, np.ones((9, 9)))[..., None] > .02, np.array((51, 133, 250), np.float32), im); base = inpaint(base, cv2.dilate(wh, np.ones((7, 7))), 3); emb = L(base, sol*(1-fp), (414, 56, 866, 446)); pod = L(im, wh, (505, 165, 778, 362)); FL = L(im, np.maximum(a, .0)*fp, (486, 326, 848, 486)); l = {n: L(im, a, b) for n, b in dict(org=(244,498,1052,526), dua=(236,540,446,622), forum=(460,540,810,622), yr=(816,540,1050,622), city=(534,638,750,664), ll=(226,642,508,658), lr=(788,642,1056,658)).items()}; yy, xx = np.mgrid[0:FL.h, 0:FL.w].astype(np.float32); D = 6.5; c = (640, 280)
+    def f(t):
+        cv = g.copy(); q = io(P(t, 5.7, .55)); o = 1-P(t, 5.6, .45); k = max(.01, 1-q); p = P(t, .1, .75)
+        if p > 0: emb.draw(cv, sc=max(.01, back(p, 1.3))*k, rot=-30*(1-out(p)), about=c)
+        p = P(t, .45, .6)
+        if p > 0: pod.draw(cv, dy=120*(1-back(p, 1.2)), o=clamp(p*3)*o, sc=k, about=c)
+        p = P(t, .9, .8)
+        if p > 0:                          # flag cloth: a travelling vertical wave, still at the end
+            A = (13*(1-P(t, 1.2, 2.2))+3.2*P(t, 1.2, 1))*(1-P(t, 4.4, .8)); dy = A*np.sin(xx/46-t*5); sv = FL.rgb, FL.a; FL.rgb, FL.a = (cv2.remap(z, xx, yy+dy, cv2.INTER_LINEAR, borderValue=0) for z in sv); FL.draw(cv, wipe=out(p), o=o, sc=k, about=c); FL.rgb, FL.a = sv
+        l['org'].draw(cv, wipe=io(P(t, 1.4, .8)), o=o)
+        for n, s in (('dua', 1.6), ('forum', 1.75)): l[n].rise(cv, P(t, s, .65)) if o == 1 else l[n].draw(cv, o=o)
+        p = P(t, 2.1, .55); l['yr'].draw(cv, sc=max(.01, back(p, 2)), o=clamp(p*4)*o); l['city'].draw(cv, o=P(t, 2.5, .5)*o); p = out(P(t, 2.6, .7)); l['ll'].draw(cv, dx=60*(1-p), o=p*o); l['lr'].draw(cv, dx=-60*(1-p), o=p*o); return cv
+    return f, D, 5.3
+
+def reel():                              # studio showreel: identity clips joined by a pink diagonal wipe
+    W, H, X = 1280, 720, .55
+    def src(fn, a, k): f = fn()[0]; return lambda u: f(a + u*k)
+    def cards(*fs):                      # two square flyers side by side, uncropped
+        def f(u):
+            cv = solid(W, H, (18, 18, 20))
+            for i, g in enumerate(fs):
+                im = cv2.resize(np.clip(g(max(0, u - i*.15)), 0, 255).astype(np.float32), (600, 600), interpolation=cv2.INTER_AREA)
+                y = round(60 + (1 - out(P(u, i*.15, .8)))*200); x = 28 + i*624; h = min(600, H - y); cv[y:y+h, x:x+600] = im[:h]
+            return cv
+        return f
+    def comb(g):                         # full-bleed honeycomb, drifting down the notepad cover
+        def f(u):
+            y = 400 + 22*u; im = np.clip(g(u), 0, 255).astype(np.float32)
+            return cv2.warpAffine(im, np.float32([[W/900, 0, 0], [0, W/900, -y*W/900]]), (W, H), flags=cv2.INTER_LINEAR)
+        return f
+    lg = Image.open(f'{HERE}/../public/butterfly - logo.png').convert('RGBA'); lg = np.array(lg.resize((880, round(880*lg.height/lg.width)), Image.LANCZOS)).astype(np.float32)
+    lh = lg.shape[0]; rgb = solid(W, H, 0); al = np.zeros((H, W), np.float32); ox, oy = (W-880)//2, (H-lh)//2
+    rgb[oy:oy+lh, ox:ox+880] = lg[..., :3]; al[oy:oy+lh, ox:ox+880] = lg[..., 3]/255; cut = ox + 96
+    rgb[:, cut:] = 255; wing = L(rgb, al, (ox, oy, cut, oy+lh)); word = L(rgb, al, (cut, oy, ox+880, oy+lh)); hinge = (cut - 6, H/2)
+    def logo(u):
+        cv = solid(W, H, (10, 10, 10)); p = P(u, .35, .5)
+        flap = 1 - .75*abs(math.sin(3*math.pi*P(u, .4, 1.1)))*(1 - P(u, .4, 1.1)*.6)      # wing folds about its body
+        if p > 0: wing.draw(cv, sc=max(.02, out(p)*flap), sy=out(p), o=clamp(p*4), about=hinge)
+        word.draw(cv, wipe=io(P(u, .8, .9)), dx=(1-out(P(u, .8, .9)))*24); return cv
+    S = [(src(amace_logo, .25, 1.35), 2.6), (src(fie_logo, .6, 1.3), 2.4), (src(youthconnekt, .2, 1.3), 2.3),
+         (cards(src(jeans_anniversary, .15, 1.15), src(bag_december, .3, 1.3)), 3.4), (src(kravinz, .1, 1.25), 2.4),
+         (comb(src(grasag_pattern, .45, 1.6)), 2.3), (src(dua_forum, .2, 1.4), 2.5), (logo, 3.1)]
+    T = [sum(d for _, d in S[:i]) for i in range(len(S))]; D = sum(d for _, d in S)
+    def f(t):
+        t %= D; i = max(k for k in range(len(S)) if T[k] <= t + 1e-6); u = t - T[i]; cur = S[i][0](u)
+        if u >= X: return cur
+        prev = np.array(S[i-1][0](S[i-1][1] + u), np.float32); e = io(u/X); sl = 220       # next scene enters behind the stripe
+        def m(x): return poly(prev.shape, [(-sl*3, 0), (x+sl/2, 0), (x-sl/2, H), (-sl*3, H)])
+        x = e*(W + sl*2 + 160) - sl; over(prev, m(x), PK); a = m(x - 160*math.sin(math.pi*e) if e < 1 else 9999)[..., None]
+        return prev*(1-a) + cur*a
+    return f, D, T[3] + 3.1
+
+CLIPS = {'studio-reel': reel, 'grasag-pattern': grasag_pattern, 'dua-conference': dua_conference, 'dua-forum': dua_forum, 'jeans-break': jeans_break, 'jeans-clearance': jeans_clearance, 'jeans-anniversary': jeans_anniversary, 'kravinz-event': kravinz_event, 'bag-december': bag_december, 'fie-logo': fie_logo, 'fie-today': fie_today, 'fie-thanks': fie_thanks, 'fie-speakers': fie_speakers, 'amace-logo': amace_logo, 'amace-type': amace_type, 'amace-skyline': amace_skyline, 'amace-concert': amace_concert, 'amace-register': amace_register, 'youthconnekt': youthconnekt, 'stillwaters': stillwaters, 'asys': asys, 'kravinz': kravinz, 'ododoc': ododoc, 'teranga': teranga, 'grasag': grasag}
 u8 = lambda c: np.clip(c, 0, 255).astype(np.uint8)
 def sheet(n):
     f, D, _ = CLIPS[n](); fr = [u8(f(D*i/12)) for i in range(12)]; h, w = fr[0].shape[:2]; k = 400/w; fr = [cv2.resize(x, (400, int(h*k)), interpolation=cv2.INTER_AREA) for x in fr]

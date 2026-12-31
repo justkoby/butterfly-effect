@@ -17,7 +17,13 @@ const caseStudyRoutes = [
   '/work/financial-innovation-and-enterprise',
   '/work/amace-2023',
   '/work/youthconnekt-africa-summit-2021',
-  '/work/motion-studies'
+  '/work/motion-studies',
+  '/work/the-jeans-shop-gh',
+  '/work/the-bag-shop-gh',
+  '/work/kravinz-catering',
+  '/work/stable-plus',
+  '/work/grasag-upsa',
+  '/work/democrat-union-of-africa'
 ];
 
 function getProjects() {
