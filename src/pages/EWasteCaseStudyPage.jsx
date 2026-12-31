@@ -1,8 +1,266 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, BookOpen, Layers, FileText, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
 import SEO from '../components/SEO';
+import useInView from '../hooks/useInView';
+import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import './EWasteCaseStudyPage.css';
+
+const CHAPTERS = [
+  ['overview', 'Overview'],
+  ['challenge', 'Challenge'],
+  ['decade', 'The Decade'],
+  ['numbers', 'In Numbers'],
+  ['approach', 'Design'],
+  ['spreads', 'Spreads'],
+  ['report', 'Report']
+];
+
+// Every fact below comes from the published report; `source` is the printed page number.
+const TIMELINE = [
+  { year: '2009', title: 'A proposal starts it all', source: 'pp. xiii, 21', text: 'Exploratory toxic-site work begins at Agbogbloshie in May. In July, Green Advocacy Ghana publishes its proposal for controlling the import and management of e-waste.' },
+  { year: '2010', title: 'The scrapyard is formalised', source: 'pp. 1, 15', text: 'The Greater Accra Scrap Dealers Association formally establishes the scrapyard on land allocated by the National Youth Authority. A socio-economic and feasibility study of the sector is published.' },
+  { year: '2011', title: 'Evidence and a national strategy', source: 'pp. 15–16', text: 'A health assessment tests e-waste workers for 12 heavy metals. The Ghana E-waste Country Assessment and a National Strategy follow in the same year.' },
+  { year: '2012', title: 'Training and a draft bill', source: 'pp. 16, 21', text: 'Twelve site investigators are trained to identify contaminated sites, and a draft bill to regulate e-waste is prepared.' },
+  { year: '2014', title: 'A recycling centre opens', source: 'p. xiii', text: 'The Agbogbloshie Recycling Centre is established. Motorised cable strippers and a granulator offer an alternative to burning, processing about 25 tonnes of waste cable in the pilot phase.' },
+  { year: '2015', title: 'A report for the World Bank', source: 'p. 16', text: 'A technical report on the sustainable management of e-waste in Ghana, prepared for the World Bank, is published.' },
+  { year: '2016', title: 'E-waste becomes law', source: 'p. xiv', text: 'The Hazardous and Electronic Waste Control and Management Act (Act 917) is enacted with its accompanying regulations, LI 2250.' },
+  { year: '2018', title: 'Paying for safer recycling', source: 'p. xiv', text: 'A pilot incentive system by GIZ and Oeko-Institut runs into 2019, buying about 27.5 tonnes of waste cable. The National Integrated E-Waste Management Programme is launched.' },
+  { year: '2020', title: 'Beyond the decade', source: 'pp. xiv, 70', text: 'An expanded incentive system backed by the environment ministry and KfW covers cables, batteries, cathode ray tubes and thermoplastics.' }
+];
+
+const STATS = [
+  { value: 8, label: 'key studies on e-waste conducted', source: 'p. xiii' },
+  { value: 230, prefix: '~', label: 'contaminated sites assessed and reviewed', source: 'p. 22' },
+  { value: 27.5, prefix: '~', decimals: 1, label: 'tonnes of cable bought in the 2018–2019 pilot', source: 'p. xiv' },
+  { value: 1389, label: 'individual transactions in that pilot', source: 'p. xiv' }
+];
+
+const MATERIALS = [
+  { label: 'Cables', pounds: 457898 },
+  { label: 'Thermoplastics', pounds: 232891 },
+  { label: 'Batteries', pounds: 69072 }
+];
+
+const SPREADS = [
+  { src: '/images/work/e-waste/spread-01.jpg', title: 'Statement from the Executive Director', pages: 'Page x with image plate' },
+  { src: '/images/work/e-waste/spread-02.jpg', title: '1.0 Introduction and Proposal Phases', pages: 'Pages 1 and 11' },
+  { src: '/images/work/e-waste/spread-03.jpg', title: '3.0 Overview of Proposal Implementation', pages: 'Pages 15–16' },
+  { src: '/images/work/e-waste/spread-06-ordered.jpg', title: '4.0 E-Waste Related Studies', pages: 'Pages 21–22' },
+  { src: '/images/work/e-waste/spread-04-ordered.jpg', title: '6.0 Beyond the Decade', pages: 'Pages 70–71' }
+];
+
+function ChapterNav() {
+  const [active, setActive] = useState('');
+  const listRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-35% 0px -60% 0px' }
+    );
+    CHAPTERS.forEach(([id]) => observer.observe(document.getElementById(id)));
+    return () => observer.disconnect();
+  }, []);
+
+  // Keep the current chapter visible in the horizontally scrolling mobile bar
+  useEffect(() => {
+    const list = listRef.current;
+    const link = list.querySelector('[aria-current]');
+    if (link) list.scrollLeft = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+  }, [active]);
+
+  return (
+    <nav className="ew-chapters" aria-label="Chapters" ref={listRef}>
+      {CHAPTERS.map(([id, label]) => (
+        <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}>{label}</a>
+      ))}
+    </nav>
+  );
+}
+
+function Timeline() {
+  const [index, setIndex] = useState(0);
+  const tabsRef = useRef([]);
+  const item = TIMELINE[index];
+
+  const select = (next) => {
+    const i = (next + TIMELINE.length) % TIMELINE.length;
+    setIndex(i);
+    const tab = tabsRef.current[i];
+    tab.focus({ preventScroll: true });
+    const list = tab.parentElement;
+    list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+  };
+
+  const onKeyDown = (e) => {
+    const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: TIMELINE.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(next);
+  };
+
+  return (
+    <div className="ew-timeline">
+      <div
+        className="ew-years"
+        role="tablist"
+        aria-label="Milestones by year"
+        onKeyDown={onKeyDown}
+      >
+        {TIMELINE.map((t, i) => (
+          <button
+            key={t.year}
+            ref={(el) => { tabsRef.current[i] = el; }}
+            type="button"
+            role="tab"
+            id={`ew-tab-${t.year}`}
+            aria-selected={i === index}
+            aria-controls="ew-milestone"
+            tabIndex={i === index ? 0 : -1}
+            className={i <= index ? 'is-reached' : ''}
+            onClick={() => select(i)}
+          >
+            {t.year}
+          </button>
+        ))}
+      </div>
+
+      <div className="ew-milestone" id="ew-milestone" role="tabpanel" aria-labelledby={`ew-tab-${item.year}`}>
+        <div key={item.year} className="ew-milestone-body">
+          <span className="ew-milestone-year" aria-hidden="true">{item.year}</span>
+          <div>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <span className="ew-source">Report, {item.source}</span>
+          </div>
+        </div>
+        <div className="ew-milestone-controls">
+          <button type="button" className="ew-icon-btn" aria-label="Previous milestone" disabled={index === 0} onClick={() => setIndex(index - 1)}>
+            <ArrowLeft size={18} />
+          </button>
+          <button type="button" className="ew-icon-btn" aria-label="Next milestone" disabled={index === TIMELINE.length - 1} onClick={() => setIndex(index + 1)}>
+            <ArrowRight size={18} />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CountUp({ value, prefix = '', decimals = 0, run }) {
+  const reduced = usePrefersReducedMotion();
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (!run || reduced) return undefined;
+    let frame;
+    let start;
+    const tick = (now) => {
+      start ??= now;
+      const p = Math.min(1, (now - start) / 1200);
+      setProgress(1 - (1 - p) ** 3);
+      if (p < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [run, reduced]);
+
+  const format = (n) => prefix + n.toLocaleString('en-GB', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  return (
+    <>
+      <span aria-hidden="true">{format(value * (reduced ? 1 : progress))}</span>
+      <span className="ew-sr-only">{format(value)}</span>
+    </>
+  );
+}
+
+function Numbers() {
+  const [ref, inView] = useInView({ threshold: 0.2 });
+  const [barsRef, barsInView] = useInView({ threshold: 0.3 });
+
+  return (
+    <>
+      <dl className="ew-stats" ref={ref}>
+        {STATS.map((s) => (
+          <div key={s.label}>
+            <dt>{s.label} <span className="ew-source">Report, {s.source}</span></dt>
+            <dd><CountUp value={s.value} prefix={s.prefix} decimals={s.decimals} run={inView} /></dd>
+          </div>
+        ))}
+      </dl>
+
+      <figure className={`ew-bars ${barsInView ? 'is-visible' : ''}`} ref={barsRef}>
+        <figcaption>
+          <h3>Kept out of the fire, 2020–2022</h3>
+          <p>Pounds of e-waste bought through the expanded incentive system, which would otherwise have been burnt for metal recovery. A further 67 cathode ray tubes were bought.</p>
+        </figcaption>
+        <ul>
+          {MATERIALS.map((m) => (
+            <li key={m.label}>
+              <span>{m.label}</span>
+              <span className="ew-bar"><i style={{ width: `${(m.pounds / MATERIALS[0].pounds) * 100}%` }} /></span>
+              <strong>{m.pounds.toLocaleString('en-GB')} lb</strong>
+            </li>
+          ))}
+        </ul>
+        <span className="ew-source">Report, p. 71</span>
+      </figure>
+    </>
+  );
+}
+
+function SpreadGallery() {
+  const [open, setOpen] = useState(0);
+  const dialogRef = useRef(null);
+  const spread = SPREADS[open];
+  const step = (d) => setOpen((i) => (i + d + SPREADS.length) % SPREADS.length);
+
+  return (
+    <>
+      <div className="ew-spreads">
+        {SPREADS.map((s, i) => (
+          <figure key={s.src} className="spread-display">
+            <button
+              type="button"
+              className="spread-frame ew-spread-btn"
+              aria-label={`Enlarge spread: ${s.title}`}
+              onClick={() => { setOpen(i); dialogRef.current.showModal(); }}
+            >
+              <img src={s.src} alt="" className="spread-img" loading="lazy" width="1920" height="1357" />
+              <span className="ew-zoom" aria-hidden="true"><Maximize2 size={16} /></span>
+            </button>
+            <figcaption className="spread-caption">
+              <span className="spread-caption-title">{s.title}</span>
+              <span>{s.pages}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className="ew-viewer"
+        aria-label="Spread viewer"
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') step(1);
+          if (e.key === 'ArrowLeft') step(-1);
+        }}
+        onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+      >
+        <div className="ew-viewer-bar">
+          <p aria-live="polite"><strong>{spread.title}</strong> {spread.pages} · {open + 1} of {SPREADS.length}</p>
+          <button type="button" className="ew-icon-btn" aria-label="Previous spread" onClick={() => step(-1)}><ArrowLeft size={18} /></button>
+          <button type="button" className="ew-icon-btn" aria-label="Next spread" onClick={() => step(1)}><ArrowRight size={18} /></button>
+          <button type="button" className="ew-icon-btn" aria-label="Close viewer" onClick={() => dialogRef.current.close()}><X size={18} /></button>
+        </div>
+        <div className="ew-viewer-stage" key={spread.src}>
+          <img src={spread.src} alt={`${spread.title}, ${spread.pages}`} />
+        </div>
+      </dialog>
+    </>
+  );
+}
 
 export default function EWasteCaseStudyPage() {
   const projectTitle = "A Decade of Pioneering E-Waste Management in Ghana";
@@ -37,7 +295,6 @@ export default function EWasteCaseStudyPage() {
             '@type': 'Organization',
             'name': 'Green Advocacy Ghana and project partners'
           },
-          'datePublished': '2020',
           'inLanguage': 'en'
         }}
       />
@@ -102,8 +359,10 @@ export default function EWasteCaseStudyPage() {
           </div>
         </header>
 
+        <ChapterNav />
+
         {/* 2. PROJECT OVERVIEW */}
-        <section className="editorial-overview-section" aria-labelledby="overview-heading">
+        <section id="overview" className="editorial-overview-section" aria-labelledby="overview-heading">
           <div>
             <span className="section-editorial-eyebrow">Executive Summary</span>
             <h2 id="overview-heading" className="section-editorial-heading" style={{ marginBottom: '1.75rem' }}>
@@ -150,7 +409,7 @@ export default function EWasteCaseStudyPage() {
         </section>
 
         {/* 3. DESIGN CHALLENGE */}
-        <section className="editorial-challenge-section" aria-labelledby="challenge-heading">
+        <section id="challenge" className="editorial-challenge-section" aria-labelledby="challenge-heading">
           <div>
             <span className="section-editorial-eyebrow">Context &amp; Complexity</span>
             <h2 id="challenge-heading" className="section-editorial-heading">
@@ -164,8 +423,24 @@ export default function EWasteCaseStudyPage() {
           </div>
         </section>
 
+        {/* THE DECADE: interactive timeline */}
+        <section id="decade" className="ew-section" aria-labelledby="decade-heading">
+          <span className="section-editorial-eyebrow">Inside the Report</span>
+          <h2 id="decade-heading" className="section-editorial-heading">Ten Years, Step by Step</h2>
+          <p className="ew-intro">Choose a year to follow how a local proposal became national law and a working recycling system.</p>
+          <Timeline />
+        </section>
+
+        {/* IN NUMBERS */}
+        <section id="numbers" className="ew-section" aria-labelledby="numbers-heading">
+          <span className="section-editorial-eyebrow">Inside the Report</span>
+          <h2 id="numbers-heading" className="section-editorial-heading">The Work in Numbers</h2>
+          <p className="ew-intro">Figures achieved by Green Advocacy Ghana and its partners, as documented in the publication we designed.</p>
+          <Numbers />
+        </section>
+
         {/* 4. DESIGN APPROACH */}
-        <section className="editorial-approach-section" aria-labelledby="approach-heading">
+        <section id="approach" className="editorial-approach-section" aria-labelledby="approach-heading">
           <div>
             <span className="section-editorial-eyebrow">Strategic Methodology</span>
             <h2 id="approach-heading" className="section-editorial-heading">
@@ -209,7 +484,7 @@ export default function EWasteCaseStudyPage() {
         </section>
 
         {/* 5. SELECTED SPREADS */}
-        <section className="editorial-spreads-section" aria-labelledby="spreads-heading">
+        <section id="spreads" className="editorial-spreads-section" aria-labelledby="spreads-heading">
           <div className="spreads-intro-bar">
             <div>
               <span className="section-editorial-eyebrow">Publication Showcase</span>
@@ -218,109 +493,11 @@ export default function EWasteCaseStudyPage() {
               </h2>
             </div>
             <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '420px' }}>
-              Interior double-page spreads illustrating typographical hierarchy, tabular frameworks, and photographic layouts.
+              Select a spread to enlarge it and page through the publication.
             </p>
           </div>
 
-          <div className="spreads-gallery">
-            {/* Spread 01 - Full Width */}
-            <div className="spread-display full-width">
-              <div className="spread-frame">
-                <img 
-                  src="/images/work/e-waste/spread-01.jpg" 
-                  alt="Statement from the Executive Director Spread"
-                  className="spread-img"
-                  loading="lazy"
-                />
-              </div>
-              <div className="spread-caption">
-                <span className="spread-caption-title">Statement from the Executive Director · Organizational Context &amp; Field Imagery</span>
-                <span>Spread 01 · Pages 8–9</span>
-              </div>
-            </div>
-
-            {/* Spreads 02 & 04 - Paired Row */}
-            <div className="spread-row-paired">
-              <div className="spread-display">
-                <div className="spread-frame">
-                  <img 
-                    src="/images/work/e-waste/spread-02.jpg" 
-                    alt="Introduction to the Agbogbloshie Scrapyard Spread"
-                    className="spread-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="spread-caption">
-                  <span className="spread-caption-title">1.0 Introduction — Agbogbloshie Scrapyard Mapping &amp; Proposal Phases</span>
-                  <span>Spread 02 · Pages 10–11</span>
-                </div>
-              </div>
-
-              <div className="spread-display">
-                <div className="spread-frame">
-                  <img 
-                    src="/images/work/e-waste/spread-04.jpg" 
-                    alt="Beyond the Decade and Material Recovery Metrics Spread"
-                    className="spread-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="spread-caption">
-                  <span className="spread-caption-title">6.0 Beyond the Decade — MESTI/KfW Incentive System &amp; Material Volumes</span>
-                  <span>Spread 04 · Pages 70–71</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Spread 03 - Full Width */}
-            <div className="spread-display full-width">
-              <div className="spread-frame">
-                <img 
-                  src="/images/work/e-waste/spread-03.jpg" 
-                  alt="Overview of Proposal Implementation and Studies Spread"
-                  className="spread-img"
-                  loading="lazy"
-                />
-              </div>
-              <div className="spread-caption">
-                <span className="spread-caption-title">3.0 Overview of Implementation — Multi-Year Key Studies &amp; Operator Study Tours</span>
-                <span>Spread 03 · Pages 14–15</span>
-              </div>
-            </div>
-
-            {/* Spreads 05 & 06 - Paired Row */}
-            <div className="spread-row-paired">
-              <div className="spread-display">
-                <div className="spread-frame">
-                  <img 
-                    src="/images/work/e-waste/spread-05.jpg" 
-                    alt="Implementation Framework and Technical Publications Spread"
-                    className="spread-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="spread-caption">
-                  <span className="spread-caption-title">Implementation Matrix — Tabular Output Documentation &amp; Capacity Transfer</span>
-                  <span>Spread 05 · Pages 15–16</span>
-                </div>
-              </div>
-
-              <div className="spread-display">
-                <div className="spread-frame">
-                  <img 
-                    src="/images/work/e-waste/spread-06.jpg" 
-                    alt="E-Waste Related Studies and Toxic Sites Identification Spread"
-                    className="spread-img"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="spread-caption">
-                  <span className="spread-caption-title">4.0 E-Waste Studies — Toxic Sites Identification Programme (TSIP) Focus</span>
-                  <span>Spread 06 · Pages 20–21</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <SpreadGallery />
         </section>
 
         {/* 6. KEY DESIGN FEATURES (PUBLICATION SYSTEM) */}
@@ -393,7 +570,7 @@ export default function EWasteCaseStudyPage() {
         </section>
 
         {/* 8. FINAL CLOSING CTA */}
-        <section className="editorial-closing-section" aria-labelledby="closing-heading">
+        <section id="report" className="editorial-closing-section" aria-labelledby="closing-heading">
           <span className="section-editorial-eyebrow" style={{ marginBottom: '1rem' }}>Complete Archive</span>
           <h2 id="closing-heading" className="closing-heading">
             View the Full Publication

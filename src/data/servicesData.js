@@ -14,7 +14,7 @@ export const servicesData = [
     projectName: 'Venus Events — Visual Identity',
     categoryLabel: 'Visual Identity & Manual',
     type: 'image',
-    src: '/VENUS%20BRAND%20MANUAL/page01_1.jpg',
+    src: '/optimized/venus-brand-manual-cover-page-1000.webp',
     filterLink: '/projects?filter=Branding'
   },
   {
@@ -25,7 +25,7 @@ export const servicesData = [
     projectName: 'UG SRC Welfare Scheme',
     categoryLabel: 'Digital Platform & UI/UX',
     type: 'image',
-    src: '/welfare-thumbnail-01.jpg',
+    src: '/optimized/welfare-thumbnail-01-1000.webp',
     filterLink: '/projects?filter=Websites'
   },
   {
@@ -36,7 +36,7 @@ export const servicesData = [
     projectName: 'IDBF — International Festival',
     categoryLabel: 'Campaign & Event Design',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778845759/0120_qi5blb.mp4',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778845759/0120_qi5blb.mp4',
     poster: '/cover-idbf-01.jpg',
     filterLink: '/projects?filter=Campaigns'
   },
@@ -48,8 +48,8 @@ export const servicesData = [
     projectName: 'Stillwaters — Motion Campaign',
     categoryLabel: 'Motion & Lifestyle',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778845497/stillwaters_bdybr2.mp4',
-    poster: '/_MG_6758.jpeg',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778845497/stillwaters_bdybr2.mp4',
+    poster: '/optimized/mg-6758-1000.webp',
     filterLink: '/projects'
   },
   {
@@ -60,7 +60,7 @@ export const servicesData = [
     projectName: 'A Decade of Pioneering E-Waste Management',
     categoryLabel: 'Institutional Publication',
     type: 'image',
-    src: '/A%20DECADE%20OF%20PIONEERING%20E-WASTE%20MANAGEMENT%20IN%20GHANA.jpg',
+    src: '/optimized/a-decade-of-pioneering-e-waste-management-in-ghana-1000.webp',
     filterLink: '/projects?filter=Publications'
   },
   {
@@ -72,7 +72,7 @@ export const servicesData = [
     categoryLabel: 'Brand Experience & Packaging',
     type: 'video',
     src: '/win win video.mp4',
-    poster: '/win-win-new-site-background.jpg',
+    poster: '/optimized/win-win-new-site-background-1000.webp',
     filterLink: '/projects/win-win-coffee'
   }
 ];

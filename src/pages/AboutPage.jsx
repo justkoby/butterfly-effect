@@ -121,23 +121,23 @@ const PROCESS_STEPS = [
 ];
 
 const FLYER_ROW_1 = [
-  { id: 'f1-1', type: 'image', src: '/FLYERS/DSTV poster copy v3.jpg', title: 'DSTV Campaign' },
+  { id: 'f1-1', type: 'image', src: '/optimized/flyers-dstv-poster-copy-v3-1000.webp', title: 'DSTV Campaign' },
   { id: 'f1-2', type: 'video', src: '/FLYERS/Mannequin_rotating_in_studio_20260909234320.mp4', title: 'Studio Motion — 3D Visual' },
-  { id: 'f1-3', type: 'image', src: '/FLYERS/creative industry-01.jpg', title: 'Creative Industry Night' },
-  { id: 'f1-4', type: 'image', src: '/FLYERS/GRASAG DINNER FLYER v3 copy.jpg', title: 'GRASAG Annual Dinner' },
-  { id: 'f1-5', type: 'image', src: '/FLYERS/main poster copy.jpg', title: 'Cultural Festival Poster' },
+  { id: 'f1-3', type: 'image', src: '/optimized/flyers-creative-industry-01-1000.webp', title: 'Creative Industry Night' },
+  { id: 'f1-4', type: 'image', src: '/optimized/flyers-grasag-dinner-flyer-v3-copy-1000.webp', title: 'GRASAG Annual Dinner' },
+  { id: 'f1-5', type: 'image', src: '/optimized/flyers-main-poster-copy-1000.webp', title: 'Cultural Festival Poster' },
   { id: 'f1-6', type: 'video', src: '/FLYERS/the_logo_on_the_girls_shirt_ha.mp4', title: 'Brand Motion — Apparel' },
-  { id: 'f1-7', type: 'image', src: '/FLYERS/BUSINESS STARTUPS-01.jpg', title: 'Business Startups Forum' },
+  { id: 'f1-7', type: 'image', src: '/optimized/flyers-business-startups-01-1000.webp', title: 'Business Startups Forum' },
 ];
 
 const FLYER_ROW_2 = [
-  { id: 'f2-1', type: 'image', src: '/FLYERS/flyer-01.jpg', title: 'Brand Activation Flyer' },
-  { id: 'f2-2', type: 'image', src: '/FLYERS/poster for social media-01.jpg', title: 'Social Campaign Series' },
+  { id: 'f2-1', type: 'image', src: '/optimized/flyers-flyer-01-1000.webp', title: 'Brand Activation Flyer' },
+  { id: 'f2-2', type: 'image', src: '/optimized/flyers-poster-for-social-media-01-1000.webp', title: 'Social Campaign Series' },
   { id: 'f2-3', type: 'video', src: '/FLYERS/WhatsApp Video 2026-08-27 at 12.45.15 PM (1).mp4', title: 'Brand Motion Experiment' },
-  { id: 'f2-4', type: 'image', src: '/FLYERS/POSTER-01-01-01-01.jpg', title: 'Event Collateral' },
-  { id: 'f2-5', type: 'image', src: '/FLYERS/Speaker copy.jpg', title: 'Keynote Speaker Showcase' },
-  { id: 'f2-6', type: 'image', src: '/FLYERS/Design copy.jpg', title: 'Design Series Flyer' },
-  { id: 'f2-7', type: 'image', src: '/FLYERS/GRASAG DINNER FLYER copy.jpg', title: 'Institutional Gala Night' },
+  { id: 'f2-4', type: 'image', src: '/optimized/flyers-poster-01-01-01-01-1000.webp', title: 'Event Collateral' },
+  { id: 'f2-5', type: 'image', src: '/optimized/flyers-speaker-copy-1000.webp', title: 'Keynote Speaker Showcase' },
+  { id: 'f2-6', type: 'image', src: '/optimized/flyers-design-copy-1000.webp', title: 'Design Series Flyer' },
+  { id: 'f2-7', type: 'image', src: '/optimized/flyers-grasag-dinner-flyer-copy-1000.webp', title: 'Institutional Gala Night' },
 ];
 
 export default function AboutPage() {

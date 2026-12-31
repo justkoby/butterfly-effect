@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 
 export default function ContactPage() {
@@ -18,10 +18,18 @@ export default function ContactPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (formData.name && formData.email && formData.message) {
-      setSubmitted(true);
-    }
+    window.open(whatsappUrl, '_blank', 'noopener');
+    setSubmitted(true);
   };
+
+  const whatsappUrl = `https://wa.me/233546379235?text=${encodeURIComponent(
+    [
+      `Hi, I'm ${formData.name}.`,
+      formData.company && `Company: ${formData.company}`,
+      `Email: ${formData.email}`,
+      `\n${formData.message}`
+    ].filter(Boolean).join('\n')
+  )}`;
 
   return (
     <div className="contact-page">
@@ -99,18 +107,26 @@ export default function ContactPage() {
                   </div>
 
                   <button type="submit" className="cta-button" style={{ width: '100%' }}>
-                    Send Message <Send size={18} />
+                    Send on WhatsApp <Send size={18} />
                   </button>
                 </form>
               ) : (
                 <div style={{ textAlign: 'center', padding: '2rem 0' }}>
                   <div style={{ color: 'var(--accent-secondary)', marginBottom: '1rem' }}>
-                    <CheckCircle size={56} style={{ margin: '0 auto' }} />
+                    <MessageCircle size={56} style={{ margin: '0 auto' }} />
                   </div>
-                  <h3 style={{ fontSize: '1.6rem', marginBottom: '0.75rem' }}>Message Received!</h3>
+                  <h3 style={{ fontSize: '1.6rem', marginBottom: '0.75rem' }}>One last step</h3>
                   <p style={{ color: 'var(--text-secondary)' }}>
-                    Thank you, <strong>{formData.name}</strong>. A design lead from the Butterfly Effect studio will reach out within 24 hours.
+                    Your message is ready in WhatsApp. Press send there and it will reach our studio.
                   </p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '0.75rem', marginTop: '1.5rem' }}>
+                  <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="cta-button">
+                    Open WhatsApp again
+                  </a>
+                  <button type="button" className="outline-button" onClick={() => setSubmitted(false)}>
+                    Edit message
+                  </button>
+                  </div>
                 </div>
               )}
             </div>
@@ -132,7 +148,7 @@ export default function ContactPage() {
                 </div>
                 <div className="info-content">
                   <h4>Email Us</h4>
-                  <a href="mailto:kobbydarko2016@gmail.com">kobbydarko2016@gmail.com</a>
+                  <a href="mailto:info@butterflyeffectconcepts.com">info@butterflyeffectconcepts.com</a>
                 </div>
               </div>
 

@@ -4,17 +4,17 @@ import './WorkSlideshow.css';
 const slideshowItems = [
   {
     type: 'video',
-    url: 'https://res.cloudinary.com/justkoby/video/upload/v1778845497/stillwaters_bdybr2.mp4',
+    url: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778845497/stillwaters_bdybr2.mp4',
     duration: 'auto', // Play full length
   },
   {
     type: 'image',
-    url: '/adonteng-eid v2.jpg',
+    url: '/optimized/adonteng-eid-v2-1000.webp',
     duration: 4000, // 4 seconds
   },
   {
     type: 'video',
-    url: 'https://res.cloudinary.com/justkoby/video/upload/v1778845759/0120_qi5blb.mp4',
+    url: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778845759/0120_qi5blb.mp4',
     duration: 5000, // 5 seconds
   }
 ];

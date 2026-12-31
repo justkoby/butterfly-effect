@@ -19,8 +19,8 @@ export const heroMediaCollection = [
   {
     id: 'stillwaters-motion',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778845497/stillwaters_bdybr2.mp4',
-    poster: '/_MG_6758.jpeg',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778845497/stillwaters_bdybr2.mp4',
+    poster: '/optimized/mg-6758-1000.webp',
     title: 'Stillwaters',
     category: 'Motion & Lifestyle',
     route: '/projects'
@@ -30,7 +30,7 @@ export const heroMediaCollection = [
   {
     id: 'idbf-motion-01',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778845759/0120_qi5blb.mp4',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778845759/0120_qi5blb.mp4',
     poster: '/cover-idbf-01.jpg',
     title: 'IDBF — Motion Identity',
     category: 'Campaign & Event Design',
@@ -42,7 +42,7 @@ export const heroMediaCollection = [
     id: 'win-win-video',
     type: 'video',
     src: '/win win video.mp4',
-    poster: '/win-win-new-site-background.jpg',
+    poster: '/optimized/win-win-new-site-background-1000.webp',
     title: 'Win Win Coffee',
     category: 'Brand Experience',
     route: '/projects/win-win-coffee'
@@ -52,8 +52,8 @@ export const heroMediaCollection = [
   {
     id: 'idbf-hero-video',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778860137/0515_nyfplc.mp4',
-    poster: 'https://res.cloudinary.com/justkoby/image/upload/v1778860814/ChatGPT_Image_May_15_2026_03_58_27_PM_huncio.png',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778860137/0515_nyfplc.mp4',
+    poster: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778860814/ChatGPT_Image_May_15_2026_03_58_27_PM_huncio.png',
     title: 'IDBF — Opening System',
     category: 'Event Identity',
     route: '/projects/idbf'
@@ -63,7 +63,7 @@ export const heroMediaCollection = [
   {
     id: 'ug-src-welfare',
     type: 'image',
-    src: '/welfare-thumbnail-01.jpg',
+    src: '/optimized/welfare-thumbnail-01-1000.webp',
     title: 'UG SRC Welfare Scheme',
     category: 'Digital Platform',
     route: '/projects/ug-src-welfare-scheme'
@@ -73,7 +73,7 @@ export const heroMediaCollection = [
   {
     id: 'idbf-visual-system',
     type: 'image',
-    src: 'https://res.cloudinary.com/justkoby/image/upload/v1778860814/ChatGPT_Image_May_15_2026_03_58_27_PM_huncio.png',
+    src: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778860814/ChatGPT_Image_May_15_2026_03_58_27_PM_huncio.png',
     title: 'IDBF — Visual System',
     category: 'Event Identity',
     route: '/projects/idbf'
@@ -83,7 +83,7 @@ export const heroMediaCollection = [
   {
     id: 'adonteng-eid',
     type: 'image',
-    src: '/adonteng-eid v2.jpg',
+    src: '/optimized/adonteng-eid-v2-1000.webp',
     title: 'Adonteng Eid',
     category: 'Poster Series',
     route: '/projects'
@@ -93,8 +93,8 @@ export const heroMediaCollection = [
   {
     id: 'idbf-portrait-01',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778863791/Recording_2025-01-04_155221_ym9fny.mp4',
-    poster: 'https://res.cloudinary.com/justkoby/image/upload/v1778864380/Poster-01_qqdbcb.jpg',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778863791/Recording_2025-01-04_155221_ym9fny.mp4',
+    poster: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778864380/Poster-01_qqdbcb.jpg',
     title: 'IDBF — Dynamic Socials',
     category: 'Social Motion',
     route: '/projects/idbf'
@@ -104,7 +104,7 @@ export const heroMediaCollection = [
   {
     id: 'win-win-packaging',
     type: 'image',
-    src: '/win win coffee/image-22.png',
+    src: '/optimized/win-win-coffee-image-22-1000.webp',
     title: 'Win Win Coffee Packaging',
     category: 'Packaging Design',
     route: '/projects/win-win-coffee'
@@ -114,7 +114,7 @@ export const heroMediaCollection = [
   {
     id: 'idbf-court-identity',
     type: 'image',
-    src: 'https://res.cloudinary.com/justkoby/image/upload/v1778861642/ChatGPT_Image_May_15_2026_04_13_15_PM_bozsj2.png',
+    src: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778861642/ChatGPT_Image_May_15_2026_04_13_15_PM_bozsj2.png',
     title: 'IDBF — Court Identity',
     category: 'Environmental Branding',
     route: '/projects/idbf'
@@ -124,7 +124,7 @@ export const heroMediaCollection = [
   {
     id: 'ggem-school-tour',
     type: 'image',
-    src: '/GGEM School Tour-01-01.jpg',
+    src: '/optimized/ggem-school-tour-01-01-1000.webp',
     title: 'GGEM School Tour',
     category: 'Campaign & Event Design',
     route: '/projects'
@@ -134,8 +134,8 @@ export const heroMediaCollection = [
   {
     id: 'idbf-portrait-02',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1778863795/Recording_2025-01-04_160440_u5dry1.mp4',
-    poster: 'https://res.cloudinary.com/justkoby/image/upload/v1778864404/ChatGPT_Image_May_15_2026_04_59_38_PM_p6ingg.png',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1778863795/Recording_2025-01-04_160440_u5dry1.mp4',
+    poster: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778864404/ChatGPT_Image_May_15_2026_04_59_38_PM_p6ingg.png',
     title: 'IDBF — Broadcast Motion',
     category: 'Motion Design',
     route: '/projects/idbf'
@@ -155,7 +155,7 @@ export const heroMediaCollection = [
   {
     id: 'idbf-poster',
     type: 'image',
-    src: 'https://res.cloudinary.com/justkoby/image/upload/v1778864380/Poster-01_qqdbcb.jpg',
+    src: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778864380/Poster-01_qqdbcb.jpg',
     title: 'IDBF — Official Festival Poster',
     category: 'Poster Design',
     route: '/projects/idbf'
@@ -165,7 +165,7 @@ export const heroMediaCollection = [
   {
     id: 'monday-project',
     type: 'image',
-    src: '/monday-new.jpg',
+    src: '/optimized/monday-new-1000.webp',
     title: 'The Monday Project',
     category: 'Editorial & Brand',
     route: '/projects'
@@ -175,7 +175,7 @@ export const heroMediaCollection = [
   {
     id: 'idbf-campaign-collateral',
     type: 'image',
-    src: 'https://res.cloudinary.com/justkoby/image/upload/v1778865750/ChatGPT_Image_May_15_2026_05_21_02_PM_jfyfb3.png',
+    src: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778865750/ChatGPT_Image_May_15_2026_05_21_02_PM_jfyfb3.png',
     title: 'IDBF — Campaign Collateral',
     category: 'Brand Collateral',
     route: '/projects/idbf'
@@ -185,7 +185,7 @@ export const heroMediaCollection = [
   {
     id: 'wedding-identity',
     type: 'image',
-    src: '/wedding.jpg',
+    src: '/optimized/wedding-1000.webp',
     title: 'Wedding Stationery & Identity',
     category: 'Print & Identity',
     route: '/projects'
@@ -195,7 +195,7 @@ export const heroMediaCollection = [
   {
     id: 'win-win-platform',
     type: 'image',
-    src: '/win-win-new-site-background.jpg',
+    src: '/optimized/win-win-new-site-background-1000.webp',
     title: 'Win Win Digital Platform',
     category: 'E-commerce UI/UX',
     route: '/projects/win-win-coffee'
@@ -205,7 +205,7 @@ export const heroMediaCollection = [
   {
     id: 'idbf-graphic-layout',
     type: 'image',
-    src: 'https://res.cloudinary.com/justkoby/image/upload/v1778861754/ChatGPT_Image_May_15_2026_04_15_02_PM_wpjzhz.png',
+    src: 'https://res.cloudinary.com/justkoby/image/upload/f_auto,q_auto,w_1000,c_limit/v1778861754/ChatGPT_Image_May_15_2026_04_15_02_PM_wpjzhz.png',
     title: 'IDBF — Graphic Layout',
     category: 'Editorial Design',
     route: '/projects/idbf'
@@ -215,7 +215,7 @@ export const heroMediaCollection = [
   {
     id: 'product-photography-01',
     type: 'image',
-    src: '/_MG_6758.jpeg',
+    src: '/optimized/mg-6758-1000.webp',
     title: 'Product Photography',
     category: 'Brand Photography',
     route: '/projects'
@@ -225,7 +225,7 @@ export const heroMediaCollection = [
   {
     id: 'win-win-3d-scene',
     type: 'image',
-    src: '/win win coffee/scene 1.png',
+    src: '/optimized/win-win-coffee-scene-1-1000.webp',
     title: 'Win Win Coffee — 3D System',
     category: 'Visual System',
     route: '/projects/win-win-coffee'
@@ -235,7 +235,7 @@ export const heroMediaCollection = [
   {
     id: 'crex-africa',
     type: 'image',
-    src: '/crex-website.jpg',
+    src: '/optimized/crex-website-1000.webp',
     title: 'CREX Africa',
     category: 'Web Design & Development',
     route: '/projects'
@@ -245,7 +245,7 @@ export const heroMediaCollection = [
   {
     id: 'jas-apparels',
     type: 'image',
-    src: '/jas-web.jpg',
+    src: '/optimized/jas-web-1000.webp',
     title: 'JAS Apparels',
     category: 'Web Design & Development',
     route: '/projects'
@@ -255,7 +255,7 @@ export const heroMediaCollection = [
   {
     id: 'matt-nam',
     type: 'image',
-    src: '/matt-hero-web.jpg',
+    src: '/optimized/matt-hero-web-1000.webp',
     title: 'Matthew Nam',
     category: 'Web Design & Development',
     route: '/projects'
@@ -265,7 +265,7 @@ export const heroMediaCollection = [
   {
     id: 'powerworld',
     type: 'image',
-    src: '/powerworld-website.jpg',
+    src: '/optimized/powerworld-website-1000.webp',
     title: 'Power World Limited',
     category: 'Web Design & Development',
     route: '/projects'
@@ -275,7 +275,7 @@ export const heroMediaCollection = [
   {
     id: 'pro-perfume',
     type: 'image',
-    src: '/pro-perfume.jpg',
+    src: '/optimized/pro-perfume-1000.webp',
     title: 'Pro Perfume',
     category: 'Web Design & Development',
     route: '/projects'
@@ -305,7 +305,7 @@ export const heroMediaCollection = [
   {
     id: 'editorial-showcase',
     type: 'image',
-    src: '/_MG_6768 (1).jpeg',
+    src: '/optimized/mg-6768-1-1000.webp',
     title: 'Editorial Showcase',
     category: 'Brand Photography',
     route: '/projects'
@@ -315,7 +315,7 @@ export const heroMediaCollection = [
   {
     id: 'africa-youth-network-hero',
     type: 'image',
-    src: '/Africa%20Youth%20Network%20Brand%20Manual/page01_1.jpg',
+    src: '/optimized/africa-youth-network-brand-manual-page01-1-1000.webp',
     title: 'Africa Youth Network',
     category: 'Brand Identity & Web',
     route: '/projects/africa-youth-network'
@@ -335,7 +335,7 @@ export const heroMediaCollection = [
   {
     id: '52-homes-hero',
     type: 'image',
-    src: '/52%20Homes%20%26%20Lounge%20branding/page1_1.jpg',
+    src: '/optimized/52-homes-lounge-branding-page1-1-1000.webp',
     title: '52 Homes & Lounge',
     category: 'Branding & Visual Identity',
     route: '/projects/52-homes-and-lounge'
@@ -345,7 +345,7 @@ export const heroMediaCollection = [
   {
     id: 'ams-hero',
     type: 'image',
-    src: '/AMS%20BRANDING/logo%20and%20thumbnail.jpg',
+    src: '/optimized/ams-branding-logo-and-thumbnail-1000.webp',
     title: 'AMS — Logo Design',
     category: 'Logo Design & Applications',
     route: '/projects/ams'
@@ -355,7 +355,7 @@ export const heroMediaCollection = [
   {
     id: 'venus-events-hero',
     type: 'image',
-    src: '/VENUS%20BRAND%20MANUAL/page01_1.jpg',
+    src: '/optimized/venus-brand-manual-cover-page-1000.webp',
     title: 'Venus Events',
     category: 'Visual Identity & Brand Manual',
     route: '/projects/venus-events'
@@ -365,7 +365,7 @@ export const heroMediaCollection = [
   {
     id: 'caring-therapeutics-hero',
     type: 'image',
-    src: '/Caring%20Brand%20Manual/thumbnail.jpg',
+    src: '/optimized/caring-brand-manual-thumbnail-1000.webp',
     title: 'Caring Therapeutics',
     category: 'Visual Identity & Brand Manual',
     route: '/projects/caring-therapeutics'
@@ -375,7 +375,7 @@ export const heroMediaCollection = [
   {
     id: 'mfa-ghana-hero',
     type: 'image',
-    src: '/Brand%20Proposal%20(MFA)%20draft/page01_1.jpg',
+    src: '/optimized/brand-proposal-mfa-draft-page01-1-1000.webp',
     title: 'Ministry of Foreign Affairs, Ghana',
     category: 'Brand Identity Proposal',
     route: '/projects/mfa-ghana-proposal'
@@ -385,7 +385,7 @@ export const heroMediaCollection = [
   {
     id: 'mcu-branding-hero',
     type: 'image',
-    src: '/MCU%20BRANING/page01_1.jpg',
+    src: '/optimized/mcu-braning-page01-1-1000.webp',
     title: 'Magna Charta Universitatum (MCU)',
     category: 'Academic Brand Guidelines',
     route: '/projects/mcu-branding'
@@ -395,8 +395,8 @@ export const heroMediaCollection = [
   {
     id: 'adas-cosmetics-hero',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1788490237/Animate_the_supplied_image_as_illaii.mp4',
-    poster: '/ada-cos-mock-1.jpg',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1788490237/Animate_the_supplied_image_as_illaii.mp4',
+    poster: '/optimized/ada-cos-mock-1-1000.webp',
     title: 'Ada’s Cosmetics',
     category: 'Logo Design & Brand Applications',
     route: '/projects/adas-cosmetics'
@@ -406,8 +406,8 @@ export const heroMediaCollection = [
   {
     id: 'osomafo-pinto-hero',
     type: 'video',
-    src: 'https://res.cloudinary.com/justkoby/video/upload/v1788491962/Animate_this_exact_image_into_w9dswy.mp4',
-    poster: '/praise-mock-1.jpg',
+    src: 'https://res.cloudinary.com/justkoby/video/upload/q_auto,w_720,c_limit/v1788491962/Animate_this_exact_image_into_w9dswy.mp4',
+    poster: '/optimized/praise-mock-1-1000.webp',
     title: 'Osomafo Pinto Music',
     category: 'Logo & Album Artwork',
     route: '/projects/osomafo-pinto-music'

@@ -215,6 +215,7 @@ export const FIE_CASE_STUDY = {
     path: FIE_PROJECT.route,
     keywords: 'FIE 2023, Financial Innovation and Enterprise Conference, UPSA, event identity design Accra, campaign design Ghana, experiential design, Butterfly Effect Concepts'
   },
+  schema: { datePublished: '2023', publisher: 'University of Professional Studies, Accra (UPSA)' },
   hero: {
     media: FIE_ASSETS.stagePanorama,
     title: FIE_PROJECT.title,

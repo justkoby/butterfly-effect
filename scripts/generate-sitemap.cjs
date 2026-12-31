@@ -14,7 +14,10 @@ const staticRoutes = [
 
 // Flagship case-study routes not backed by portfolioProjects.js entries
 const caseStudyRoutes = [
-  '/work/financial-innovation-and-enterprise'
+  '/work/financial-innovation-and-enterprise',
+  '/work/amace-2023',
+  '/work/youthconnekt-africa-summit-2021',
+  '/work/motion-studies'
 ];
 
 function getProjects() {
@@ -23,7 +26,7 @@ function getProjects() {
   try {
     if (fs.existsSync(filePath)) {
       const content = fs.readFileSync(filePath, 'utf8');
-      const regex = /["']?id["']?\s*:\s*['"]([^'"]+)['"][\s\S]*?["']?hasDetailPage["']?\s*:\s*true/g;
+      const regex = /["']?id["']?\s*:\s*['"]([^'"]+)['"](?:(?!\b["']?id["']?\s*:)[\s\S])*?["']?hasDetailPage["']?\s*:\s*true/g;
       let match;
       const seen = new Set();
       const projects = [];

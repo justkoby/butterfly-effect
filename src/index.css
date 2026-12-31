@@ -297,25 +297,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Theme Toggle Styles */
-.theme-toggle-container {
-  position: fixed;
-  bottom: 2rem;
-  left: 2rem;
-  z-index: 9999;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-@media (max-width: 768px) {
-  .theme-toggle-container.scrolled {
-    opacity: 0;
-    transform: translateY(20px);
-    pointer-events: none;
-  }
-}
-
 .theme-toggle-btn {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -323,10 +308,8 @@ h1, h2, h3, h4, h5, h6 {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-lg);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(8px);
 }
 
 .theme-toggle-btn:hover {
