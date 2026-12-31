@@ -23,6 +23,38 @@ export const portfolioProjects = [
     "imageFit": "contain"
   },
   {
+    "id": "amace-2023",
+    "title": "AMACE 2023 — Africa Music, Art & Cultural Exhibition",
+    "category": "Event Branding",
+    "role": "Event Identity · Campaign Design",
+    "description": "Event identity, campaign and venue branding for the All-Africa Students Union’s four-day exhibition in Lusaka, Zambia.",
+    "image": "/optimized/amace/auspices.webp",
+    "route": "/work/amace-2023",
+    "featuredInHero": false
+  },
+  {
+    "id": "youthconnekt-africa-summit-2021",
+    "title": "YouthConnekt Africa Summit 2021",
+    "category": "Event Branding",
+    "role": "Event Branding · Campaign Design",
+    "description": "Summit branding, countdown campaign and stationery for the 2021 YouthConnekt Africa Summit in Accra, Ghana.",
+    "image": "/optimized/youthconnekt/billboard.webp",
+    "route": "/work/youthconnekt-africa-summit-2021",
+    "featuredInHero": false
+  },
+  {
+    "id": "motion-studies",
+    "title": "Motion Studies — Logos & Flyers in Motion",
+    "category": "Graphic Design",
+    "displayLabel": "MOTION DESIGN",
+    "role": "Logo Animation · Animated Flyers",
+    "description": "Logos and flyers from our archive, brought to life for screens and social media.",
+    "image": "/motion/grasag.webp",
+    "route": "/work/motion-studies",
+    "ctaLabel": "Watch",
+    "featuredInHero": false
+  },
+  {
     "id": "all-africa-students-union",
     "title": "AASU — Brand Manual & Visual Identity",
     "category": "Branding & Visual Identity",
@@ -82,7 +114,7 @@ export const portfolioProjects = [
     "category": "Branding & Visual Identity",
     "role": "Visual Identity & Brand Manual",
     "description": "Visual identity and brand manual for Venus Events, covering logo variations, colour, typography, patterns, and proposed branded applications.",
-    "image": "/VENUS%20BRAND%20MANUAL/page01_1.jpg",
+    "image": "/VENUS%20BRAND%20MANUAL/cover-page.jpg",
     "hasDetailPage": true,
     "featuredInHero": true,
     "overview": "Visual identity and brand manual for Venus Events, covering logo variations, colour, typography, patterns, and proposed branded applications.",
@@ -99,23 +131,23 @@ export const portfolioProjects = [
       },
       {
         "type": "presentation-page",
-        "image": "/VENUS%20BRAND%20MANUAL/page01_1.jpg",
-        "title": "Cover Page 01"
+        "image": "/VENUS%20BRAND%20MANUAL/cover-page.jpg",
+        "title": "Cover Page"
       },
       {
         "type": "presentation-page",
-        "image": "/VENUS%20BRAND%20MANUAL/page04_1.jpg",
-        "title": "Logo Guidelines Page 04"
+        "image": "/VENUS%20BRAND%20MANUAL/logo%20variations.jpg",
+        "title": "Logo Variations"
       },
       {
         "type": "presentation-page",
-        "image": "/VENUS%20BRAND%20MANUAL/page05_1.jpg",
-        "title": "Clearspace & Sizing Page 05"
+        "image": "/VENUS%20BRAND%20MANUAL/color-palettes.jpg",
+        "title": "Colour Palette"
       },
       {
         "type": "presentation-page",
-        "image": "/VENUS%20BRAND%20MANUAL/page06_1.jpg",
-        "title": "Mark Construction Page 06"
+        "image": "/VENUS%20BRAND%20MANUAL/typography.jpg",
+        "title": "Typography"
       },
       {
         "type": "text",
@@ -125,7 +157,7 @@ export const portfolioProjects = [
       {
         "type": "presentation-page",
         "image": "/VENUS%20BRAND%20MANUAL/page08_1.jpg",
-        "title": "Color Palette Page 08"
+        "title": "Email Signature"
       },
       {
         "type": "presentation-page",
@@ -135,12 +167,12 @@ export const portfolioProjects = [
       {
         "type": "presentation-page",
         "image": "/VENUS%20BRAND%20MANUAL/page13_1.jpg",
-        "title": "Typography Page 13"
+        "title": "Envelope"
       },
       {
         "type": "presentation-page",
         "image": "/VENUS%20BRAND%20MANUAL/page14_1.jpg",
-        "title": "Visual Elements Page 14"
+        "title": "Business Cards"
       },
       {
         "type": "presentation-page",
@@ -1397,6 +1429,32 @@ export const portfolioProjects = [
     "overview": "The Bag Shop GH platform serves as a modern accessories e-commerce marketplace. The primary goal was to create highly interactive product catalogs that highlight luxury and functional quality.",
     "details": "Large minimal layouts and rich imagery create an exclusive, aspirational fashion retail experience.",
     "outcome": "A conversion-optimized e-commerce storefront with intuitive navigation and highly engaging layouts."
+  },
+  {
+    "id": "whitewall-branding",
+    "title": "Whitewall Branding",
+    "category": "Branding",
+    "serviceLabel": "Brand Strategy & Visual Identity",
+    "role": "Brand Strategy & Visual Identity",
+    "description": "Brand strategy and visual identity system created for Whitewall.",
+    "image": "/whitehall-branding.png",
+    "link": "https://drive.google.com/file/d/1ddIFvO8tcSTltDQBuMwa8viivno2J5QA/view?usp=drivesdk",
+    "linkLabel": "View Project",
+    "hasDetailPage": false,
+    "featuredInHero": false
+  },
+  {
+    "id": "build-mate-branding",
+    "title": "Build Mate Branding",
+    "category": "Branding",
+    "serviceLabel": "Brand Identity & Visual Systems",
+    "role": "Brand Identity & Visual Systems",
+    "description": "Brand identity and visual systems designed for Build Mate.",
+    "image": "/buildmate.png",
+    "link": "https://drive.google.com/file/d/1P7YMjt2EbPnrmKz7gS-3MT9nf6lPn2-0/view?usp=drivesdk",
+    "linkLabel": "View Project",
+    "hasDetailPage": false,
+    "featuredInHero": false
   },
   {
     "id": "ams",

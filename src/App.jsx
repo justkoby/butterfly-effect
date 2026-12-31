@@ -9,6 +9,8 @@ import ProjectDetailPage from './pages/ProjectDetailPage';
 import EWasteCaseStudyPage from './pages/EWasteCaseStudyPage';
 import AASU2025AnnualReportPage from './pages/AASU2025AnnualReportPage';
 import FIECaseStudyPage from './pages/FIECaseStudyPage';
+import ProjectCaseStudyLayout from './components/ProjectCaseStudyLayout';
+import { AMACE_CASE_STUDY, YOUTHCONNEKT_CASE_STUDY, MOTION_CASE_STUDY } from './data/summitProjects';
 import { ArrowRight, MessageCircle, ShoppingBag, ArrowUpRight, Sun, Moon, Menu, X } from 'lucide-react';
 import ThemeToggle from './components/ThemeToggle';
 import './App.css';
@@ -80,7 +82,7 @@ export default function App() {
       >
         <div className="header-inner">
           <Link to="/" className="logo-wrapper">
-            <img src="/butterfly - logo.png" alt="Butterfly Effect" className="header-logo" style={{ height: '36px', width: 'auto', display: 'block' }} />
+            <img src="/butterfly - logo.png" alt="Butterfly Effect" className="header-logo" style={{ height: '36px', width: 'auto', display: 'block', objectFit: 'contain', objectPosition: 'left center' }} />
           </Link>
 
           <nav className="main-nav">
@@ -116,6 +118,7 @@ export default function App() {
           </nav>
 
           <div className="header-actions">
+            <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
             <Link to="/contact" className="circular-cta desktop-only" aria-label="Start a project">
               <ArrowUpRight size={20} />
             </Link>
@@ -173,6 +176,12 @@ export default function App() {
           <Route path="/projects/aasu-2025-annual-report" element={<Navigate to="/work/aasu-2025-annual-report" replace />} />
           <Route path="/work/financial-innovation-and-enterprise" element={<FIECaseStudyPage />} />
           <Route path="/projects/financial-innovation-and-enterprise" element={<Navigate to="/work/financial-innovation-and-enterprise" replace />} />
+          <Route path="/work/amace-2023" element={<ProjectCaseStudyLayout key="amace" data={AMACE_CASE_STUDY} />} />
+          <Route path="/projects/amace-2023" element={<Navigate to="/work/amace-2023" replace />} />
+          <Route path="/work/youthconnekt-africa-summit-2021" element={<ProjectCaseStudyLayout key="youthconnekt" data={YOUTHCONNEKT_CASE_STUDY} />} />
+          <Route path="/work/motion-studies" element={<ProjectCaseStudyLayout key="motion" data={MOTION_CASE_STUDY} />} />
+          <Route path="/projects/motion-studies" element={<Navigate to="/work/motion-studies" replace />} />
+          <Route path="/projects/youthconnekt-africa-summit-2021" element={<Navigate to="/work/youthconnekt-africa-summit-2021" replace />} />
           <Route path="/projects/:id" element={<ProjectDetailPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<HomePage />} />
@@ -214,8 +223,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <ThemeToggle theme={theme} toggleTheme={() => setTheme(prev => prev === 'light' ? 'dark' : 'light')} />
 
       {/* Smart Scrolling WhatsApp Floating Icon */}
       {showWA && (

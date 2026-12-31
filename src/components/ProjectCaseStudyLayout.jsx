@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Pause, Play } from 'lucide-react';
 import SEO from './SEO';
 import ParallaxMedia from './ParallaxMedia';
 import SmartVideo from './SmartVideo';
@@ -90,7 +90,9 @@ function CaseStudyHero({ hero }) {
   return (
     <header ref={heroRef} className="cs-hero">
       <div ref={mediaRef} className="cs-hero-media">
-        <img src={hero.media.src} alt={hero.media.alt} loading="eager" fetchPriority="high" decoding="async" />
+        {hero.media.video
+          ? <SmartVideo src={hero.media.video} poster={hero.media.src} ariaLabel={hero.media.alt} />
+          : <img src={hero.media.src} alt={hero.media.alt} loading="eager" fetchPriority="high" decoding="async" />}
       </div>
       <div ref={overlayRef} className="cs-hero-overlay" aria-hidden="true" />
       <div ref={contentRef} className="cs-hero-content section-container">
@@ -196,6 +198,38 @@ function IdentitySection({ section, index }) {
           <img src={section.posterPair[1].src} alt={section.posterPair[1].alt} width={section.posterPair[1].width} height={section.posterPair[1].height} loading="lazy" decoding="async" />
           <figcaption className="cs-caption">{section.posterPair[1].caption}</figcaption>
         </figure>
+      </div>
+    </RevealSection>
+  );
+}
+
+// Uncropped artwork grid. Each item sets span: 'full' | 'half' | 'third'.
+// Items with a `video` loop silently while on screen; `src` is the poster.
+function GallerySection({ section, index }) {
+  const id = `cs-section-${index}`;
+  const [paused, setPaused] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const hasMotion = !reduced && section.items.some((item) => item.video);
+  return (
+    <RevealSection ariaLabelledBy={id}>
+      <SectionHeader eyebrow={section.eyebrow} heading={section.heading} id={id} />
+      {section.intro && <p className="cs-section-intro">{section.intro}</p>}
+      {hasMotion && (
+        <button type="button" className="cs-motion-toggle" onClick={() => setPaused(!paused)}>
+          {paused ? <Play size={14} /> : <Pause size={14} />} {paused ? 'Play motion' : 'Pause motion'}
+        </button>
+      )}
+      <div className="cs-gallery">
+        {section.items.map((item) => (
+          <figure key={item.src} className={`cs-framed cs-gallery--${item.span}`}>
+            {item.video ? (
+              <SmartVideo src={item.video} poster={item.src} ariaLabel={item.alt} paused={paused} style={{ aspectRatio: `${item.width} / ${item.height}` }} />
+            ) : (
+              <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+            )}
+            <figcaption className="cs-caption">{item.caption}</figcaption>
+          </figure>
+        ))}
       </div>
     </RevealSection>
   );
@@ -308,6 +342,11 @@ function ReflectionSection({ section, index }) {
   );
 }
 
+const DEFAULT_RELATED = [
+  { to: '/work/e-waste-management-report', label: 'E-Waste Report' },
+  { to: '/work/aasu-2025-annual-report', label: 'AASU 2025 Report' }
+];
+
 function RelatedSection({ section, index }) {
   const id = `cs-section-${index}`;
   return (
@@ -315,12 +354,11 @@ function RelatedSection({ section, index }) {
       <span className="cs-eyebrow">Next</span>
       <h2 id={id} className="cs-heading">{section.heading}</h2>
       <div className="cs-related-links">
-        <Link to="/work/e-waste-management-report" className="outline-button">
-          E-Waste Report <ArrowUpRight size={16} />
-        </Link>
-        <Link to="/work/aasu-2025-annual-report" className="outline-button">
-          AASU 2025 Report <ArrowUpRight size={16} />
-        </Link>
+        {(section.links || DEFAULT_RELATED).map((link) => (
+          <Link key={link.to} to={link.to} className="outline-button">
+            {link.label} <ArrowUpRight size={16} />
+          </Link>
+        ))}
         <Link to="/projects" className="cta-button">
           <ArrowLeft size={16} /> Back to Selected Work
         </Link>
@@ -331,7 +369,7 @@ function RelatedSection({ section, index }) {
 
 export default function ProjectCaseStudyLayout({ data }) {
   if (!data) return null;
-  const { seo, hero, sections = [] } = data;
+  const { seo, hero, schema, sections = [] } = data;
 
   return (
     <div className="cs-page">
@@ -350,16 +388,15 @@ export default function ProjectCaseStudyLayout({ data }) {
           'description': seo.description,
           'image': `https://butterflyeffectconcepts.com${seo.image}`,
           'url': `https://butterflyeffectconcepts.com${seo.path}`,
-          'datePublished': '2023',
+          'datePublished': schema.datePublished,
           'author': {
             '@type': 'Organization',
             'name': 'Butterfly Effect Concepts',
             'url': 'https://butterflyeffectconcepts.com'
           },
-          'publisher': {
-            '@type': 'Organization',
-            'name': 'University of Professional Studies, Accra (UPSA)'
-          },
+          ...(schema.publisher && {
+            'publisher': { '@type': 'Organization', 'name': schema.publisher }
+          }),
           'inLanguage': 'en'
         }}
       />
@@ -372,6 +409,7 @@ export default function ProjectCaseStudyLayout({ data }) {
             case 'overview': return <OverviewSection key={index} section={section} />;
             case 'text': return <TextSection key={index} section={section} index={index} />;
             case 'identity': return <IdentitySection key={index} section={section} index={index} />;
+            case 'gallery': return <GallerySection key={index} section={section} index={index} />;
             case 'experience': return <ExperienceSection key={index} section={section} index={index} />;
             case 'photography': return <PhotographySection key={index} section={section} index={index} />;
             case 'motion': return <MotionSection key={index} section={section} index={index} />;

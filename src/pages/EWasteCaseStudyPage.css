@@ -624,3 +624,460 @@
     width: 100%;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Interactive report (E-Waste page)
+   -------------------------------------------------------------------------- */
+.editorial-case-study {
+  --ew-green: #12713F;
+}
+
+[data-theme='dark'] .editorial-case-study {
+  --ew-green: #4CC15A;
+}
+
+.editorial-case-study section[id] {
+  scroll-margin-top: 180px;
+}
+
+.ew-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Chapter navigation: sits just under the floating site header */
+.ew-chapters {
+  position: sticky;
+  top: 104px;
+  z-index: 20;
+  display: flex;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 5rem;
+  padding: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  box-shadow: var(--shadow-lg);
+}
+
+.ew-chapters a {
+  flex-shrink: 0;
+  padding: 0.6rem 1rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ew-chapters a:hover {
+  color: var(--text-primary);
+}
+
+.ew-chapters a[aria-current] {
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.editorial-case-study :is(a, button):focus-visible {
+  outline: 2px solid var(--ew-green);
+  outline-offset: 3px;
+}
+
+.ew-section {
+  margin-bottom: 7rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ew-intro {
+  max-width: 600px;
+  margin: 1rem 0 3rem;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+}
+
+.ew-source {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Timeline */
+.ew-years {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ew-years button {
+  position: relative;
+  flex: 1 0 84px;
+  padding: 0.75rem 0 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.ew-years button::before {
+  content: '';
+  position: absolute;
+  bottom: 13px;
+  left: -50%;
+  width: 100%;
+  height: 2px;
+  background: var(--border-hover);
+}
+
+.ew-years button:first-child::before {
+  display: none;
+}
+
+.ew-years button::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 2px solid var(--text-muted);
+  transition: transform 0.25s ease;
+}
+
+.ew-years button.is-reached::before {
+  background: var(--ew-green);
+}
+
+.ew-years button.is-reached::after {
+  background: var(--ew-green);
+  border-color: var(--ew-green);
+}
+
+.ew-years button[aria-selected='true'] {
+  color: var(--text-primary);
+}
+
+.ew-years button[aria-selected='true']::after {
+  transform: scale(1.5);
+}
+
+.ew-years button:focus-visible {
+  outline-offset: -3px;
+}
+
+.ew-milestone {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 270px;
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+}
+
+.ew-milestone-body {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-self: center;
+  animation: ew-in 0.4s ease both;
+}
+
+.ew-milestone-year {
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ew-green);
+}
+
+.ew-milestone h3,
+.ew-bars h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+  line-height: 1.25;
+}
+
+.ew-milestone p {
+  max-width: 52ch;
+  margin: 0 0 1rem;
+  color: var(--text-secondary);
+}
+
+.ew-milestone-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ew-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  cursor: pointer;
+}
+
+.ew-icon-btn:hover {
+  border-color: var(--ew-green);
+}
+
+.ew-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@keyframes ew-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Numbers */
+.ew-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin: 0 0 4rem;
+}
+
+.ew-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ew-green);
+}
+
+.ew-stats dd {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-stats .ew-source {
+  margin-top: 0.4rem;
+}
+
+.ew-bars {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 1.5rem 4rem;
+  margin: 0;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+}
+
+.ew-bars p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.ew-bars ul {
+  display: grid;
+  gap: 1.25rem;
+  align-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ew-bars li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem 1rem;
+}
+
+.ew-bars strong {
+  grid-area: 1 / 2;
+  font-variant-numeric: tabular-nums;
+}
+
+.ew-bar {
+  grid-column: 1 / -1;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--border-color);
+}
+
+.ew-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ew-green);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ew-bars.is-visible .ew-bar i {
+  transform: none;
+}
+
+/* Spreads */
+.ew-spreads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 2.5rem;
+}
+
+.ew-spreads figure {
+  margin: 0;
+}
+
+.ew-spreads figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.ew-spread-btn {
+  position: relative;
+  display: block;
+  padding: 0;
+  cursor: zoom-in;
+}
+
+.ew-zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  padding: 10px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(10, 10, 10, 0.75);
+}
+
+.ew-viewer {
+  width: min(1500px, 96vw);
+  max-width: none;
+  max-height: 96vh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border-hover);
+  border-radius: 20px;
+}
+
+.ew-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.ew-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.ew-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+
+.ew-viewer-bar p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.ew-viewer-bar strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.ew-viewer-stage {
+  overflow: auto;
+}
+
+.ew-viewer-stage img {
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .ew-section {
+    margin-bottom: 5rem;
+    padding-bottom: 4rem;
+  }
+
+  .ew-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ew-bars {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .ew-chapters {
+    margin-bottom: 3.5rem;
+  }
+
+  .ew-milestone {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-height: 420px;
+  }
+
+  .ew-milestone-body {
+    grid-template-columns: 1fr;
+    align-self: flex-start;
+  }
+
+  .ew-spreads {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Readable text: the spread is wider than the screen and pans sideways */
+  .ew-viewer-stage img {
+    width: 1100px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.editorial-case-study) {
+    scroll-behavior: auto;
+  }
+
+  .ew-milestone-body {
+    animation: none;
+  }
+
+  .ew-bar i {
+    transition: none;
+  }
+}

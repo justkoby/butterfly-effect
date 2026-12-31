@@ -153,12 +153,26 @@ export default function ProjectsPage() {
                 <div 
                   className="project-card" 
                   key={proj.id}
+                  tabIndex={targetRoute || hasExternalLink ? 0 : undefined}
+                  role={targetRoute || hasExternalLink ? 'link' : undefined}
                   onClick={(e) => {
                     if (targetRoute && !e.target.closest('a') && !e.target.closest('button')) {
                       navigate(targetRoute);
+                    } else if (hasExternalLink && !e.target.closest('a') && !e.target.closest('button')) {
+                      window.open(proj.link, '_blank', 'noopener,noreferrer');
                     }
                   }}
-                  style={{ cursor: targetRoute ? 'pointer' : 'default' }}
+                  onKeyDown={(e) => {
+                    if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('a') && !e.target.closest('button')) {
+                      e.preventDefault();
+                      if (targetRoute) {
+                        navigate(targetRoute);
+                      } else if (hasExternalLink) {
+                        window.open(proj.link, '_blank', 'noopener,noreferrer');
+                      }
+                    }
+                  }}
+                  style={{ cursor: (targetRoute || hasExternalLink) ? 'pointer' : 'default' }}
                 >
                   <div className="project-visual">
                     {proj.image ? (
@@ -224,7 +238,7 @@ export default function ProjectsPage() {
                           </span>
                         )}
                       </div>
-                      <span className="project-year" title={proj.role}>Role: {proj.role}</span>
+                      <span className="project-year" title={proj.serviceLabel || proj.role}>Role: {proj.serviceLabel || proj.role}</span>
                     </div>
                     <h3 className="project-title">{proj.title}</h3>
                     <p className="project-desc">{proj.description}</p>

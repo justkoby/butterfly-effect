@@ -12,6 +12,7 @@ export default function SmartVideo({
   style,
   loop = true,
   threshold = 0.25,
+  paused = false,
   objectPosition = 'center'
 }) {
   const videoRef = useRef(null);
@@ -19,7 +20,8 @@ export default function SmartVideo({
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || reduced || typeof IntersectionObserver === 'undefined') return undefined;
+    if (video && paused) video.pause();
+    if (!video || paused || reduced || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.intersectionRatio >= threshold) {
@@ -32,7 +34,7 @@ export default function SmartVideo({
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, [reduced, threshold]);
+  }, [reduced, threshold, paused]);
 
   return (
     <video
@@ -44,8 +46,7 @@ export default function SmartVideo({
       muted
       playsInline
       loop={loop}
-      autoPlay={!reduced}
-      preload="metadata"
+      preload={poster ? 'none' : 'metadata'}
       aria-label={ariaLabel}
       tabIndex={-1}
     />

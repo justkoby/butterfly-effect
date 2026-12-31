@@ -19,13 +19,14 @@
   bottom: 0;
   left: 0;
   right: 0;
-  height: 320px;
+  height: 460px;
+  /* Near-solid behind the headline so gallery labels never show through it */
   background: linear-gradient(
     to bottom,
     rgba(10, 10, 10, 0) 0%,
-    rgba(10, 10, 10, 0.4) 30%,
-    rgba(10, 10, 10, 0.85) 70%,
-    #0A0A0A 100%
+    rgba(10, 10, 10, 0.55) 22%,
+    rgba(10, 10, 10, 0.96) 42%,
+    #0A0A0A 60%
   );
   pointer-events: none;
   z-index: 3;
@@ -96,8 +97,9 @@
 }
 
 @media (max-width: 768px) {
+  /* Clears the pause button */
   .hero-seo-headline-wrap {
-    bottom: 24px;
+    bottom: 72px;
   }
 }
 
